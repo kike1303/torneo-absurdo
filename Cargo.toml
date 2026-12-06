@@ -30,17 +30,17 @@ tokio = { version = "=1.54.1", features = ["rt-multi-thread", "macros", "net", "
 tokio-util = { version = "=0.7.20", features = ["rt"] }
 tower = { version = "=0.5.3", features = ["util"] }
 tower-http = { version = "=0.7.1", features = ["sensitive-headers", "set-header"] }
-hyper = { version = "=1.12.0", features = ["client", "http1", "server"] }
+hyper = { version = "=1.13.0", features = ["client", "http1", "server"] }
 hyper-util = { version = "=0.1.21", features = ["tokio", "server", "service"] }
 http-body-util = "=0.1.5"
-sqlx = { version = "=0.9.0", default-features = false, features = ["runtime-tokio", "tls-rustls-ring", "postgres", "migrate", "macros", "uuid"] }
-url = "=2.5.8"
+sqlx = { version = "=0.9.1", default-features = false, features = ["runtime-tokio", "tls-rustls-ring", "postgres", "migrate", "macros", "uuid"] }
+url = "=2.5.9"
 serde = { version = "=1.0.229", features = ["derive"] }
 serde_json = "=1.0.154"
 ts-rs = "=12.0.1"
 tracing = "=0.1.44"
 tracing-subscriber = { version = "=0.3.23", default-features = false, features = ["std", "fmt", "env-filter", "registry"] }
-uuid = { version = "=1.29.0", features = ["v4"] }
+uuid = { version = "=1.29.3", features = ["v4"] }
 mimalloc = "=0.1.52"
 thiserror = "=2.0.21"
 tokio-tungstenite = "=0.29.0"
@@ -56,7 +56,7 @@ subtle = "=2.6.1"
 # INTERNAL_API_SECRET decoding (already in the lock via rustls).
 base64 = "=0.23.1"
 # Session token hashes and ip_hash (008 phase B; already in the lock via sqlx, digest 0.11).
-sha2 = "=0.11.1"
+sha2 = "=0.11.3"
 hmac = "=0.13.0"
 # OsRng for tokens, state, code_verifier and the alias (008 phase B). Stays on 0.9: rand_core 0.10
 # (the line of rand_chacha 0.10) dropped OsRng for getrandom::SysRng (TA-58).
@@ -71,8 +71,8 @@ oauth2 = { version = "=5.0.0", default-features = false }
 # TLS of the OAuth client (008 plan-c decision 1): tokio-rustls without its default
 # `aws_lc_rs` and `logging`; rustls and webpki-roots were already in the lock via sqlx.
 tokio-rustls = { version = "=0.26.6", default-features = false, features = ["ring", "tls12"] }
-rustls = { version = "=0.23.46", default-features = false, features = ["ring", "std", "tls12"] }
-webpki-roots = "=1.0.11"
+rustls = { version = "=0.23.47", default-features = false, features = ["ring", "std", "tls12"] }
+webpki-roots = "=1.0.12"
 # Certificates generated on the fly for the TLS unit tests (dev-dependency only).
 rcgen = { version = "=0.14.10", default-features = false, features = ["crypto", "ring", "pem"] }
 # Property tests of the server (dev-dependency only): no fork, timeout nor tempfile.
