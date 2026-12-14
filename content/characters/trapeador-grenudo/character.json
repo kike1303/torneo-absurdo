@@ -42,5 +42,6 @@
   "rivals": [
     "moco-chicloso",
     "lavadora-centrifuga"
-  ]
+  ],
+  "model": "mop"
 }

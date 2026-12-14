@@ -40,6 +40,16 @@ Las peleas de la casa muestran la botarga genérica con el uniforme del torneo (
 1. Los cuatro trajes, `model` y las peleas de la casa vestidas (este PR).
 2. Los once personajes nuevos con su `model` y su balance.
 
+Ajustes de la fase 2:
+- Los once nuevos, con su traje entre paréntesis:
+  - Don Raspado (yeti), Licenciado Melenudo (gorilla), Doña Centrífuga (washer) y Rayitas (ninja).
+  - Comandante Pecerín (astronaut), Bachecito (clown), Conde Morado (eggplant) y Don Cuarteado (gnome).
+  - Chicloso (goo), Piñatón (pinata) y Don Jerga (mop).
+- Cada uno lleva su `model`. Sus rivales forman una red con los cuatro originales, que suman un rival nuevo cada uno.
+- Enmienda a RF14 de 003: el plantel ya no tiene tope de 2 a 4. `real_content.rs` exige solo 2 o más.
+- Balance con los 15 (`just sim --check`, semilla por defecto): victorias de 43,7 % a 56,6 %, y de 45,6 % a 53,7 % con 100 000 peleas. Ningún cruce sale de 30–70 %, y el 99,5 % dura de 45 a 90 s.
+- Ajustes para lograrlo: los originales no cambian. El astronauta y el moco son débiles a lo eléctrico, para que Enchufina no baje de 40 %. Los ataques del gnomo y la piñata no usan el elemento tierra.
+
 ## Riesgos
 - Peso: cada traje pesa ~1 MB y cada pelea baja dos. La precarga empieza mientras llegan los eventos, como con la botarga base.
 - Balance con 15: el simulador puede marcar desbalance o cruces que nunca ocurren. Se corrige en la fase 2 antes de fusionar.
