@@ -2,9 +2,13 @@ import { mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import lore from 'virtual:fighter-lore';
-import { DEFAULT_CHARACTERS_DIR, readFighterLore } from '../vite/fighter-lore.js';
-import { fighterDisplay } from '../src/lib/features/fight/live/fighter-names.js';
+import lore, { models } from 'virtual:fighter-lore';
+import {
+  DEFAULT_CHARACTERS_DIR,
+  readFighterLore,
+  readFighterModels,
+} from '../vite/fighter-lore.js';
+import { fighterDisplay, fighterModel } from '../src/lib/features/fight/live/fighter-names.js';
 
 // 010 RF56: the two fields, for every character and locale, without copying them to the messages.
 const dirs: string[] = [];
@@ -78,5 +82,44 @@ describe('fighterDisplay', () => {
 
   it('a name of the prototype is not a fighter', () => {
     expect(fighterDisplay('constructor', 'en').epithet).toBeNull();
+  });
+});
+
+// 025: the suit each character wears, from the `model` of its character.json.
+describe('the suits of the fighters', () => {
+  it('every character of content/ wears a suit that exists', () => {
+    expect(Object.keys(models).sort()).toEqual(Object.keys(lore).sort());
+    for (const [slug, model] of Object.entries(models)) expect(model, slug).not.toBeNull();
+  });
+
+  it('reads model, and null without it or without character.json', () => {
+    const dir = characters({
+      'chars/x/character.json': '{"model":"rat"}',
+      'chars/y/character.json': '{}',
+      'chars/z/lore.en.md': good('Z'),
+      'skins/rat/rat.glb': '',
+    });
+    expect(readFighterModels(path.join(dir, 'chars'), path.join(dir, 'skins'))).toEqual({
+      x: 'rat',
+      y: null,
+      z: null,
+    });
+  });
+
+  it.each([
+    ['not an id', '{"model":"Rat!"}'],
+    ['not a string', '{"model":7}'],
+    ['a suit without its GLB', '{"model":"ghost"}'],
+  ])('fails with %s', (_name, json) => {
+    const dir = characters({ 'chars/x/character.json': json, 'skins/rat/rat.glb': '' });
+    expect(() => readFighterModels(path.join(dir, 'chars'), path.join(dir, 'skins'))).toThrow(
+      /model must be|has no/,
+    );
+  });
+
+  it('fighterModel gives the suit of a known slug and null otherwise', () => {
+    expect(fighterModel('rata-electrica')).toBe('rat');
+    expect(fighterModel('striker')).toBeNull();
+    expect(fighterModel('constructor')).toBeNull();
   });
 });

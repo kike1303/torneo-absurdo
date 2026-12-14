@@ -7,4 +7,6 @@ declare module 'virtual:fighter-lore' {
     >
   >;
   export default lore;
+  /** The suit of content/models/skins/ each one wears (025), or `null`. */
+  export const models: Readonly<Record<string, string | null>>;
 }

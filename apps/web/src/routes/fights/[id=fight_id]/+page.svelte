@@ -61,7 +61,7 @@
     </div>
   {:else if names !== null}
     {#key data.id}
-      <ReplayScreen id={data.id} {names} {locale} />
+      <ReplayScreen id={data.id} {names} slugs={{ a: data.a, b: data.b }} {locale} />
     {/key}
   {/if}
 

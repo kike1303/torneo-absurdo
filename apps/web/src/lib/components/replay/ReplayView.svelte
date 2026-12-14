@@ -14,7 +14,7 @@
   import FightNotice from '../fight/FightNotice.svelte';
   import FightResultCard from '../fight/FightResultCard.svelte';
   import FightStage, { type FightStageState } from '../fight/FightStage.svelte';
-  import { HOUSE_LOOKS } from '../fight/botarga-model.js';
+  import { HOUSE_LOOKS, type LookSpecs } from '../fight/botarga-model.js';
   import RoundClock from '../fight/RoundClock.svelte';
   import ReplayControls from './ReplayControls.svelte';
   import ReplayFinalNotice from './ReplayFinalNotice.svelte';
@@ -36,6 +36,8 @@
     result: FightResult | null;
     roundClock: number | null;
     names: Readonly<{ a: string; b: string }>;
+    /** What each side wears (025); the house uniform on both without it. */
+    looks?: LookSpecs;
     source: () => Promise<AdaptedTimeline>;
     onsnapshot: (snapshot: ReplaySnapshot | null) => void;
     onfailure: (code: string) => void;
@@ -60,6 +62,7 @@
     result,
     roundClock,
     names,
+    looks = HOUSE_LOOKS,
     source,
     onsnapshot,
     onfailure,
@@ -118,7 +121,7 @@
         bind:this={stage}
         bind:phase
         fighters={{ a: 'dummy_a', b: 'dummy_b' }}
-        looks={HOUSE_LOOKS}
+        {looks}
         displayNames={names}
         {source}
         showResult={false}

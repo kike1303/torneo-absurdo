@@ -17,7 +17,7 @@
   } from '#lib/features/bets/quote-client.js';
   import { createReread } from '#lib/features/bets/reread.js';
   import { targetFight } from '#lib/features/bets/target.js';
-  import { fighterDisplay } from '#lib/features/fight/live/fighter-names.js';
+  import { fighterDisplay, fighterModel } from '#lib/features/fight/live/fighter-names.js';
   import { FightStore } from '#lib/features/fight/live/live-store.svelte.js';
   import {
     createVoidStatsReader,
@@ -187,6 +187,7 @@
   onpainted={store.onPainted}
   onfailure={store.onStageFailure}
   display={fighterDisplay}
+  model={fighterModel}
   debug={data.debug ? store.debug : null}
   {voidStats}
 >

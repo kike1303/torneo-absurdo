@@ -89,8 +89,18 @@ export function wardrobeCatalog(): WardrobeCatalog {
 /** The pieces of the house uniform, in content/models/uniform/. */
 export const HOUSE_UNIFORM: readonly string[] = ['tournament_shirt', 'tournament_pants'];
 
-/** What both fighters of a house fight wear (TA-91). */
+/** What both fighters of a house fight wear when neither has a suit of its own (TA-91). */
 export const HOUSE_LOOKS: LookSpecs = { a: { wear: HOUSE_UNIFORM }, b: { wear: HOUSE_UNIFORM } };
+
+/**
+ * What each side of a house fight wears (025): the suit of its character (`model` of its
+ * character.json), or the house uniform on the base botarga when it has none.
+ */
+export function houseLooks(a: string | null, b: string | null): LookSpecs {
+  const side = (model: string | null): LookSpec =>
+    model === null ? { wear: HOUSE_UNIFORM } : { skin: model };
+  return { a: side(a), b: side(b) };
+}
 
 /** What one side wears, by id: the host's way to ask for a `FighterLook`. */
 export interface LookSpec {
@@ -247,10 +257,16 @@ export function preloadBotargaModel(looks?: LookSpecs): void {
       for (const url of Object.values(model.faces)) if (url !== undefined) link(url, 'image');
     })
     .catch(() => undefined);
-  // What they wear (the house uniform in every house fight), so it does not wait for the renderer.
+  // What they wear (a suit or the house uniform), so it does not wait for the renderer.
   const worn = new Set([...(looks?.a?.wear ?? []), ...(looks?.b?.wear ?? [])]);
   for (const id of worn) {
     void accessoryGlb(id)?.()
+      .then((url) => link(url, 'fetch'))
+      .catch(() => undefined);
+  }
+  const skins = new Set([looks?.a?.skin, looks?.b?.skin].filter((v) => v !== undefined));
+  for (const slug of skins) {
+    void fileOf(skinGlbs, `skins/${slug}`, `${slug}.glb`)?.()
       .then((url) => link(url, 'fetch'))
       .catch(() => undefined);
   }

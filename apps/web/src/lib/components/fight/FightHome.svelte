@@ -18,7 +18,7 @@
   import FightNotice from './FightNotice.svelte';
   import FightResultCard from './FightResultCard.svelte';
   import FightStage from './FightStage.svelte';
-  import { HOUSE_LOOKS } from './botarga-model.js';
+  import { houseLooks } from './botarga-model.js';
   import RoundClock from './RoundClock.svelte';
 
   interface Props {
@@ -37,6 +37,8 @@
     onpainted: () => void;
     onfailure: (code: RendererErrorCode) => void;
     display: (slug: string, locale: Locale) => FighterDisplay;
+    /** The suit each character wears (025); without it, the house uniform. */
+    model?: (slug: string) => string | null;
     debug: FightDebug | null;
     /** The public counter of the voided fights, if it was read (012 RF22). */
     voidStats?: VoidStats | null;
@@ -58,6 +60,7 @@
     onpainted,
     onfailure,
     display,
+    model = () => null,
     debug,
     voidStats = null,
     panel,
@@ -82,6 +85,14 @@
     return fight === null
       ? { a: '', b: '' }
       : { a: display(fight.a.slug, locale).name, b: display(fight.b.slug, locale).name };
+  });
+  // What each one wears on the stage: the suit of its character (025).
+  const stageLooks = $derived.by(() => {
+    const fight = liveFight ?? upcoming;
+    return houseLooks(
+      fight === null ? null : model(fight.a.slug),
+      fight === null ? null : model(fight.b.slug),
+    );
   });
 </script>
 
@@ -186,7 +197,7 @@
           {#key stageFight}
             <FightStage
               fighters={{ a: 'dummy_a', b: 'dummy_b' }}
-              looks={HOUSE_LOOKS}
+              looks={stageLooks}
               displayNames={stageNames}
               live={session}
               showResult={false}

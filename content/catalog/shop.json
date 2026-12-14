@@ -159,6 +159,26 @@
       "kind": "skin",
       "id": "yeti",
       "price": 5000
+    },
+    {
+      "kind": "skin",
+      "id": "hedgehog",
+      "price": 7500
+    },
+    {
+      "kind": "skin",
+      "id": "ogre",
+      "price": 7500
+    },
+    {
+      "kind": "skin",
+      "id": "plumber",
+      "price": 7500
+    },
+    {
+      "kind": "skin",
+      "id": "rat",
+      "price": 7500
     }
   ]
 }

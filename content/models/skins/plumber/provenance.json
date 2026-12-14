@@ -1,0 +1,8 @@
+{
+  "source": "fbx",
+  "source_sha256": "996541c47761a3befe385e045f53f25208062af16d6387d3aa23a3c993ac9809",
+  "pipeline": "docs/guides/flujo-personajes-3d.md",
+  "made_from": "final-plumber.glb",
+  "made_from_sha256": "f41fe6effaed8e72dcebacb029111830a0033ac459cfd58b9293270b25e461b0",
+  "chosen_by_owner": "2026-12-14"
+}
