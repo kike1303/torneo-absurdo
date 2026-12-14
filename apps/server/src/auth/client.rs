@@ -97,13 +97,20 @@ pub fn production_config() -> Result<Arc<ClientConfig>, rustls::Error> {
     config_with_roots(production_roots())
 }
 
+/// The `ring` provider of rustls. rustls 0.23.48 deprecated it because it has no post-quantum key
+/// exchange, and points to `aws-lc-rs`, whose `aws-lc-sys` `deny.toml` bans.
+/// `ring` keeps its full TLS 1.2 and 1.3 support, so the deprecation is allowed only here.
+#[allow(deprecated)]
+pub(crate) fn ring_provider() -> rustls::crypto::CryptoProvider {
+    rustls::crypto::ring::default_provider()
+}
+
 /// `ring`, TLS 1.2 and 1.3, `roots`, ALPN `http/1.1` and no client certificate.
 pub(crate) fn config_with_roots(roots: RootCertStore) -> Result<Arc<ClientConfig>, rustls::Error> {
-    let mut config =
-        ClientConfig::builder_with_provider(Arc::new(rustls::crypto::ring::default_provider()))
-            .with_safe_default_protocol_versions()?
-            .with_root_certificates(roots)
-            .with_no_client_auth();
+    let mut config = ClientConfig::builder_with_provider(Arc::new(ring_provider()))
+        .with_safe_default_protocol_versions()?
+        .with_root_certificates(roots)
+        .with_no_client_auth();
     config.alpn_protocols = vec![b"http/1.1".to_vec()];
     Ok(Arc::new(config))
 }
@@ -474,13 +481,12 @@ mod tests {
 
     /// A one-shot TLS server (ring, http/1.1) that answers `200 {}` and returns the request.
     async fn tls_server(pki: &TestPki) -> (u16, tokio::task::JoinHandle<Option<Vec<u8>>>) {
-        let mut config =
-            ServerConfig::builder_with_provider(Arc::new(rustls::crypto::ring::default_provider()))
-                .with_safe_default_protocol_versions()
-                .unwrap()
-                .with_no_client_auth()
-                .with_single_cert(pki.chain.clone(), pki.key.clone_key())
-                .unwrap();
+        let mut config = ServerConfig::builder_with_provider(Arc::new(ring_provider()))
+            .with_safe_default_protocol_versions()
+            .unwrap()
+            .with_no_client_auth()
+            .with_single_cert(pki.chain.clone(), pki.key.clone_key())
+            .unwrap();
         config.alpn_protocols = vec![b"http/1.1".to_vec()];
         let acceptor = tokio_rustls::TlsAcceptor::from(Arc::new(config));
         let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
@@ -649,7 +655,7 @@ mod tests {
     fn the_production_config_uses_ring_the_webpki_roots_and_only_http_1_1() {
         let config = production_config().unwrap();
         assert_eq!(config.alpn_protocols, vec![b"http/1.1".to_vec()]);
-        let ring = rustls::crypto::ring::default_provider();
+        let ring = ring_provider();
         let suites = |p: &rustls::crypto::CryptoProvider| -> Vec<_> {
             p.cipher_suites.iter().map(|s| s.suite()).collect()
         };
