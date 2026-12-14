@@ -44,9 +44,13 @@ export function createRenderer3d(
   container: HTMLElement,
   options: Renderer3dOptions,
 ): RendererHandle {
-  const handle = createPlayer(options, createThreeStage(container, options.model, options.prepared), {
-    returnMs: BOTARGA_RETURN_MS,
-  });
+  const handle = createPlayer(
+    options,
+    createThreeStage(container, options.model, options.prepared),
+    {
+      returnMs: BOTARGA_RETURN_MS,
+    },
+  );
   return {
     ...handle,
     load: (timeline, assets) => handle.load(timeline, paceAssets(assets)),
