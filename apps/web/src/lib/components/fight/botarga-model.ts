@@ -267,12 +267,16 @@ export function preloadBotargaModel(looks?: LookSpecs): void {
     el.crossOrigin = 'anonymous';
     document.head.appendChild(el);
   };
-  void loadBotargaModel()
-    .then((model) => {
-      link(model.glb, 'fetch');
-      for (const url of Object.values(model.faces)) if (url !== undefined) link(url, 'image');
-    })
-    .catch(() => undefined);
+  // With a suit on both sides the renderer skips the base botarga and its faces (025).
+  const bothSuits = looks?.a?.skin !== undefined && looks?.b?.skin !== undefined;
+  if (!bothSuits) {
+    void loadBotargaModel()
+      .then((model) => {
+        link(model.glb, 'fetch');
+        for (const url of Object.values(model.faces)) if (url !== undefined) link(url, 'image');
+      })
+      .catch(() => undefined);
+  }
   // What they wear (a suit or the house uniform), so it does not wait for the renderer.
   const worn = new Set([...(looks?.a?.wear ?? []), ...(looks?.b?.wear ?? [])]);
   for (const id of worn) {

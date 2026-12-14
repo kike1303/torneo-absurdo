@@ -43,8 +43,8 @@ describe('houseLooks (025)', () => {
 describe('lookKey (025)', () => {
   it('is the same for equal looks in new objects, so the stage does not reload', () => {
     expect(lookKey(houseLooks('rat', 'ogre'))).toBe(lookKey(houseLooks('rat', 'ogre')));
-    expect(lookKey({ a: { colors: { z1: '#000000', z2: '#ffffff' } } })).toBe(
-      lookKey({ a: { colors: { z2: '#ffffff', z1: '#000000' } } }),
+    expect(lookKey({ a: { colors: { z1: 'one', z2: 'two' } } })).toBe(
+      lookKey({ a: { colors: { z2: 'two', z1: 'one' } } }),
     );
   });
 

@@ -28,6 +28,11 @@ Las peleas de la casa muestran la botarga genérica con el uniforme del torneo (
 ## Diseño
 - **`model`** (opcional) en `content/characters/<slug>/character.json`: el id de una carpeta de `content/models/skins/`. `crates/content` lo acepta y lo expone (`Character::model`), como `sprites`, sin pasarlo al motor ni a la semilla. El build de la web (`apps/web/vite/fighter-lore.ts`) valida el patrón `[a-z0-9_]{1,40}` y que exista `<model>.glb`: un typo rompe el build.
 - **Web.** El módulo `virtual:fighter-lore` exporta además `models` (slug → traje o `null`). `fighterModel(slug)` lo lee. `houseLooks(a, b)` arma los `LookSpecs`: `{ skin }` con traje y el uniforme sin él. `FightHome` lo usa para la pelea en el escenario y `ReplayScreen` para la repetición. `preloadBotargaModel` precarga también el GLB de los trajes.
+- **Carga a tiempo.** Dos trajes pesan unos 2 MB, el doble que la base con el uniforme, y con la red lenta del e2e (`home.spec.ts`, "Fast 3G" y CPU ×4) el primer cuadro llegaba después de t = 0. Para evitarlo:
+  - `FightHome` precarga los trajes en cuanto se conoce la pelea del escenario, durante la ventana de apuestas.
+  - El renderer no baja la botarga base ni sus caras si los dos lados llevan traje.
+  - `FightStage` decodifica la botarga antes de que lleguen los eventos (`prepareBotarga`). La toma un solo renderer, y si ninguno la toma se libera.
+  - `FightStage` solo reinicia el escenario cuando cambia el valor de `looks` (`lookKey`), no su referencia.
 - **Trajes.** `pack_skins.py` baja las texturas a 1024, comprime con `gltfpack` y escribe `skin.json` y `provenance.json` (`chosen_by_owner: 2026-12-14`). Los cuatro pasaron la lista de "¿demasiado parecido?": fieltro cosido, proporciones de botarga y rasgos propios (cola de enchufe, cabeza de tubo, púas de plumero, parches morados).
 - **Personajes nuevos.** El agente `game-designer` los escribe con el skill `write-character` a partir de las vistas de cada botarga, y deben pasar `just sim --check` con los 15.
 

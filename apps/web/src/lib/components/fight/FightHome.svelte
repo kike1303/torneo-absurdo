@@ -18,7 +18,7 @@
   import FightNotice from './FightNotice.svelte';
   import FightResultCard from './FightResultCard.svelte';
   import FightStage from './FightStage.svelte';
-  import { houseLooks } from './botarga-model.js';
+  import { houseLooks, preloadBotargaModel } from './botarga-model.js';
   import RoundClock from './RoundClock.svelte';
 
   interface Props {
@@ -92,6 +92,11 @@
   const modelA = $derived(stageFighters === null ? null : model(stageFighters.a.slug));
   const modelB = $derived(stageFighters === null ? null : model(stageFighters.b.slug));
   const stageLooks = $derived(houseLooks(modelA, modelB));
+  // The suits weigh about 1 MB each: they start downloading as soon as the fight on the stage is
+  // known (the betting window), not when its events arrive, or a slow network misses t = 0.
+  $effect(() => {
+    if (stageFighters !== null) preloadBotargaModel(stageLooks);
+  });
 </script>
 
 <section

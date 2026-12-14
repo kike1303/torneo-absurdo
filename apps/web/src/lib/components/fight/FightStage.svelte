@@ -150,6 +150,9 @@
   /** Where a replay stood when its context was lost: it comes back there, paused (011 RF21). */
   let resumeT: number | null = null;
 
+  /** The botarga loaded ahead for the current run (025); discarded if no renderer takes it. */
+  let prepared: { discard(): void } | null = null;
+
   interface RendererModule {
     create(container: HTMLElement, options: RendererOptions): RendererHandle;
     isValid(timeline: Timeline): boolean;
@@ -173,12 +176,15 @@
         () => renderer,
       ),
     ]);
+    const dressed = cosmetics === undefined ? model : { ...model, cosmetics };
+    // Fetched and decoded now, while the fight has not begun (025): with two suits, decoding them
+    // only once the events arrive makes a slow phone miss t = 0. A superseded run discards it.
+    prepared?.discard();
+    const ahead = three.prepareBotarga(dressed);
+    prepared = ahead;
     return {
       create: (container, options) =>
-        three.createRenderer3d(container, {
-          ...options,
-          model: cosmetics === undefined ? model : { ...model, cosmetics },
-        }),
+        three.createRenderer3d(container, { ...options, model: dressed, prepared: ahead }),
       isValid: (timeline) => timelines.validateTimeline(timeline).ok,
     };
   }
@@ -504,6 +510,8 @@
       cancelLive();
       renderer?.destroy();
       renderer = null;
+      prepared?.discard();
+      prepared = null;
     };
   });
 
