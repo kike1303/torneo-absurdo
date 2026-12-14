@@ -1,0 +1,46 @@
+{
+  "slug": "trapeador-grenudo",
+  "archetype": "mop-hermit",
+  "ruleset_version": 1,
+  "stats": {
+    "hp": 65,
+    "attack": 60,
+    "defense": 55,
+    "speed": 55,
+    "special": 55
+  },
+  "personality": {
+    "aggression": 50,
+    "caution": 40,
+    "showmanship": 45
+  },
+  "abilities": [
+    {
+      "id": "wet_mop_slap",
+      "kind": "heavy",
+      "power": 35,
+      "cooldown": 0,
+      "element": "water"
+    },
+    {
+      "id": "funnel_bonk",
+      "kind": "heavy",
+      "power": 45,
+      "cooldown": 2
+    },
+    {
+      "id": "slippery_floor",
+      "kind": "special",
+      "power": 65,
+      "cooldown": 4,
+      "element": "water"
+    }
+  ],
+  "weaknesses": [
+    "electric"
+  ],
+  "rivals": [
+    "moco-chicloso",
+    "lavadora-centrifuga"
+  ]
+}

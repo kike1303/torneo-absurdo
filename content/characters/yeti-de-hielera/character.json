@@ -1,0 +1,40 @@
+{
+  "slug": "yeti-de-hielera",
+  "archetype": "ice-yeti",
+  "ruleset_version": 1,
+  "stats": {
+    "hp": 70,
+    "attack": 65,
+    "defense": 60,
+    "speed": 40,
+    "special": 60
+  },
+  "personality": {
+    "aggression": 55,
+    "caution": 45,
+    "showmanship": 75
+  },
+  "abilities": [
+    {
+      "id": "ice_tray_slam",
+      "kind": "heavy",
+      "power": 40,
+      "cooldown": 2,
+      "element": "ice"
+    },
+    {
+      "id": "brain_freeze_roar",
+      "kind": "special",
+      "power": 70,
+      "cooldown": 4,
+      "element": "ice"
+    }
+  ],
+  "weaknesses": [
+    "fire"
+  ],
+  "rivals": [
+    "guerrero-erizado",
+    "gorila-de-oficina"
+  ]
+}

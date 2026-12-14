@@ -1,0 +1,46 @@
+{
+  "slug": "ninja-calcetin",
+  "archetype": "sock-ninja",
+  "ruleset_version": 1,
+  "stats": {
+    "hp": 60,
+    "attack": 70,
+    "defense": 50,
+    "speed": 70,
+    "special": 50
+  },
+  "personality": {
+    "aggression": 65,
+    "caution": 30,
+    "showmanship": 50
+  },
+  "abilities": [
+    {
+      "id": "lint_shuriken",
+      "kind": "heavy",
+      "power": 33,
+      "cooldown": 0,
+      "element": "air"
+    },
+    {
+      "id": "heel_kick",
+      "kind": "heavy",
+      "power": 45,
+      "cooldown": 2
+    },
+    {
+      "id": "static_cling",
+      "kind": "special",
+      "power": 65,
+      "cooldown": 4,
+      "element": "electric"
+    }
+  ],
+  "weaknesses": [
+    "fire"
+  ],
+  "rivals": [
+    "lavadora-centrifuga",
+    "rata-electrica"
+  ]
+}

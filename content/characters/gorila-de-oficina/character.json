@@ -1,0 +1,46 @@
+{
+  "slug": "gorila-de-oficina",
+  "archetype": "office-gorilla",
+  "ruleset_version": 1,
+  "stats": {
+    "hp": 70,
+    "attack": 70,
+    "defense": 55,
+    "speed": 55,
+    "special": 50
+  },
+  "personality": {
+    "aggression": 55,
+    "caution": 30,
+    "showmanship": 60
+  },
+  "abilities": [
+    {
+      "id": "tie_whip",
+      "kind": "heavy",
+      "power": 30,
+      "cooldown": 0
+    },
+    {
+      "id": "chest_drum_memo",
+      "kind": "heavy",
+      "power": 45,
+      "cooldown": 2,
+      "element": "air"
+    },
+    {
+      "id": "hot_coffee_spill",
+      "kind": "special",
+      "power": 65,
+      "cooldown": 4,
+      "element": "water"
+    }
+  ],
+  "weaknesses": [
+    "ice"
+  ],
+  "rivals": [
+    "ogro-del-pantano",
+    "yeti-de-hielera"
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "slug": "berenjena-vampira",
+  "archetype": "eggplant-vampire",
+  "ruleset_version": 1,
+  "stats": {
+    "hp": 55,
+    "attack": 50,
+    "defense": 45,
+    "speed": 60,
+    "special": 80
+  },
+  "personality": {
+    "aggression": 40,
+    "caution": 35,
+    "showmanship": 80
+  },
+  "abilities": [
+    {
+      "id": "fang_nibble",
+      "kind": "heavy",
+      "power": 35,
+      "cooldown": 0
+    },
+    {
+      "id": "cape_swoop",
+      "kind": "heavy",
+      "power": 45,
+      "cooldown": 2,
+      "element": "air"
+    },
+    {
+      "id": "purple_hypnosis",
+      "kind": "special",
+      "power": 75,
+      "cooldown": 5
+    }
+  ],
+  "weaknesses": [
+    "fire"
+  ],
+  "rivals": [
+    "gnomo-de-jardin"
+  ]
+}
