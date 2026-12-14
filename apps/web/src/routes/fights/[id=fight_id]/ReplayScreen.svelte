@@ -13,12 +13,15 @@
     id: number;
     names: { a: string; b: string };
     /** The slugs of both sides, for the suit each one wears (025). */
-    slugs: { a: string; b: string };
+    slugA: string;
+    slugB: string;
     locale: Locale;
   }
 
-  let { id, names, slugs, locale }: Props = $props();
-  const looks = $derived(houseLooks(fighterModel(slugs.a), fighterModel(slugs.b)));
+  let { id, names, slugA, slugB, locale }: Props = $props();
+  const modelA = $derived(fighterModel(slugA));
+  const modelB = $derived(fighterModel(slugB));
+  const looks = $derived(houseLooks(modelA, modelB));
 
   // svelte-ignore state_referenced_locally
   const store = new ReplayStore(id, (input, init) => fetch(input, init), realDeps());

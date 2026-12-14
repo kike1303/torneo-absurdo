@@ -86,14 +86,12 @@
       ? { a: '', b: '' }
       : { a: display(fight.a.slug, locale).name, b: display(fight.b.slug, locale).name };
   });
-  // What each one wears on the stage: the suit of its character (025).
-  const stageLooks = $derived.by(() => {
-    const fight = liveFight ?? upcoming;
-    return houseLooks(
-      fight === null ? null : model(fight.a.slug),
-      fight === null ? null : model(fight.b.slug),
-    );
-  });
+  // What each one wears on the stage: the suit of its character (025). Strings first, so a new
+  // summary of the same fight gives the same looks.
+  const stageFighters = $derived(liveFight ?? upcoming);
+  const modelA = $derived(stageFighters === null ? null : model(stageFighters.a.slug));
+  const modelB = $derived(stageFighters === null ? null : model(stageFighters.b.slug));
+  const stageLooks = $derived(houseLooks(modelA, modelB));
 </script>
 
 <section

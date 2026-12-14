@@ -110,10 +110,11 @@ describe('the suits of the fighters', () => {
     ['not an id', '{"model":"Rat!"}'],
     ['not a string', '{"model":7}'],
     ['a suit without its GLB', '{"model":"ghost"}'],
+    ['broken JSON', '{"model":'],
   ])('fails with %s', (_name, json) => {
     const dir = characters({ 'chars/x/character.json': json, 'skins/rat/rat.glb': '' });
     expect(() => readFighterModels(path.join(dir, 'chars'), path.join(dir, 'skins'))).toThrow(
-      /model must be|has no/,
+      /model must be|has no|not valid JSON/,
     );
   });
 

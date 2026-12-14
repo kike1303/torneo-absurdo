@@ -113,6 +113,22 @@ export interface LookSpec {
 }
 export type LookSpecs = Readonly<Partial<Record<Side, LookSpec>>>;
 
+/**
+ * A stable text for what both sides wear, so the stage compares looks by value (025): the same
+ * suits, pieces and colors give the same key whatever the object and the order of its keys.
+ */
+export function lookKey(looks: LookSpecs | undefined): string {
+  const side = (spec: LookSpec | undefined) =>
+    spec === undefined
+      ? null
+      : {
+          skin: spec.skin ?? null,
+          wear: [...(spec.wear ?? [])],
+          colors: Object.entries(spec.colors ?? {}).sort(([a], [b]) => (a < b ? -1 : 1)),
+        };
+  return JSON.stringify([side(looks?.a), side(looks?.b)]);
+}
+
 const TINT_SLOT_NAMES: readonly TintSlot[] = ['primary', 'secondary', 'accent'];
 
 /** The file of `folder` (`<kind>/<id>`), by its exact two last directories: never by a substring. */

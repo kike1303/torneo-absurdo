@@ -1,7 +1,13 @@
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { HOUSE_LOOKS, HOUSE_UNIFORM, houseLooks, wardrobeCatalog } from './botarga-model.js';
+import {
+  HOUSE_LOOKS,
+  HOUSE_UNIFORM,
+  houseLooks,
+  lookKey,
+  wardrobeCatalog,
+} from './botarga-model.js';
 
 const uniform = (id: string, file: string) =>
   fileURLToPath(new URL(`../../../../../../content/models/uniform/${id}/${file}`, import.meta.url));
@@ -31,5 +37,20 @@ describe('houseLooks (025)', () => {
   it('puts the house uniform on a side without a suit', () => {
     expect(houseLooks(null, 'rat')).toEqual({ a: { wear: HOUSE_UNIFORM }, b: { skin: 'rat' } });
     expect(houseLooks(null, null)).toEqual(HOUSE_LOOKS);
+  });
+});
+
+describe('lookKey (025)', () => {
+  it('is the same for equal looks in new objects, so the stage does not reload', () => {
+    expect(lookKey(houseLooks('rat', 'ogre'))).toBe(lookKey(houseLooks('rat', 'ogre')));
+    expect(lookKey({ a: { colors: { z1: '#000000', z2: '#ffffff' } } })).toBe(
+      lookKey({ a: { colors: { z2: '#ffffff', z1: '#000000' } } }),
+    );
+  });
+
+  it('changes when a side wears something else', () => {
+    expect(lookKey(houseLooks('rat', 'ogre'))).not.toBe(lookKey(houseLooks('rat', 'plumber')));
+    expect(lookKey(houseLooks('rat', null))).not.toBe(lookKey(houseLooks('rat', 'ogre')));
+    expect(lookKey(undefined)).not.toBe(lookKey(HOUSE_LOOKS));
   });
 });

@@ -70,7 +70,12 @@ export function readFighterModels(
       models[entry.name] = null;
       continue;
     }
-    const json: unknown = JSON.parse(readFileSync(file, 'utf8'));
+    let json: unknown;
+    try {
+      json = JSON.parse(readFileSync(file, 'utf8'));
+    } catch (error) {
+      throw new Error(`${file}: not valid JSON`, { cause: error });
+    }
     const model = (json as { model?: unknown } | null)?.model;
     if (model === undefined) {
       models[entry.name] = null;
@@ -79,6 +84,7 @@ export function readFighterModels(
     if (typeof model !== 'string' || !MODEL.test(model)) {
       throw new Error(`${file}: model must be the id of a suit`);
     }
+    // Only the GLB is required: skin.json is optional for a suit (`loadLook`).
     if (!existsSync(path.join(skinsDir, model, `${model}.glb`))) {
       throw new Error(`${file}: the suit ${model} has no ${model}.glb in ${skinsDir}`);
     }

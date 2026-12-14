@@ -21,7 +21,12 @@
   import type { ArenaFighterId, PlaceholderFighterId } from '#lib/features/arena/fighters.js';
   import type { LiveSession } from '#lib/features/fight/live-session.js';
   import type { LocalAssets } from '#lib/features/arena/local-fighters.js';
-  import { loadBotargaModel, preloadBotargaModel, type LookSpecs } from './botarga-model.js';
+  import {
+    loadBotargaModel,
+    lookKey,
+    preloadBotargaModel,
+    type LookSpecs,
+  } from './botarga-model.js';
   import { formatInteger } from '#lib/i18n/format.js';
   import { m } from '#lib/paraglide/messages.js';
   import { getLocale } from '#lib/paraglide/runtime.js';
@@ -163,7 +168,10 @@
     const [three, timelines, model] = await Promise.all([
       renderer,
       import('@torneo/renderer/timeline'),
-      loadBotargaModel(looks, () => renderer),
+      loadBotargaModel(
+        untrack(() => looks),
+        () => renderer,
+      ),
     ]);
     return {
       create: (container, options) =>
@@ -312,7 +320,7 @@
       // network the first frame would not arrive in time (010 plan-d decision 14).
       if (opening !== undefined) {
         if (view === '2d') preloadSheets(ids);
-        else preloadBotargaModel(looks);
+        else preloadBotargaModel(untrack(() => looks));
       }
       const [rendererModule, cast, ...manifestModules] = await Promise.all([
         loadRenderer(),
@@ -499,11 +507,16 @@
     };
   });
 
+  // What they wear, by value (025): a new object with the same suits must not reload the stage
+  // in the middle of a fight, so `start` reads `looks` untracked and only this key restarts it.
+  const wearing = $derived(lookKey(looks));
+
   // A change of fighters reloads (paused): names and assets belong to the renderer instance.
   $effect(() => {
     if (!mounted) return;
     void fighters.a;
     void fighters.b;
+    void wearing;
     void start();
   });
 
