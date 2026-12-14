@@ -156,9 +156,9 @@
           class="h-11 rounded-md border border-input bg-background px-3 text-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
         >
           {#each choices.styles as style (style.id)}
-            <option value={style.id} selected={style.id === botarga.build.style_id}
-              >{style.name}</option
-            >
+            <option value={style.id} selected={style.id === botarga.build.style_id}>
+              {style.name}
+            </option>
           {/each}
         </select>
       </div>
@@ -218,12 +218,12 @@
                 >
                   <option value="">{m.botarga_wear_none()}</option>
                   {#each options as option (option.id)}
-                    <option value={option.id}
-                      >{m.botarga_wear_option({
+                    <option value={option.id}>
+                      {m.botarga_wear_option({
                         name: option.name,
                         deltas: deltasText(option),
-                      })}</option
-                    >
+                      })}
+                    </option>
                   {/each}
                 </select>
               </div>

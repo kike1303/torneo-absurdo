@@ -22,7 +22,7 @@
   data-testid="header-user"
 >
   <span class="max-w-32 truncate font-medium sm:max-w-48" title={name}>{name}</span>
-  <span class="shrink-0 text-muted-foreground tabular-nums" data-testid="header-balance"
-    >{coins}</span
-  >
+  <span class="shrink-0 text-muted-foreground tabular-nums" data-testid="header-balance">
+    {coins}
+  </span>
 </a>

@@ -98,8 +98,9 @@
       <ul class="flex flex-wrap gap-2">
         {#each others as season (season.id)}
           <li>
-            <Button variant="outline" href={`${base}?season=${season.id}`}>{monthOf(season)}</Button
-            >
+            <Button variant="outline" href={`${base}?season=${season.id}`}>
+              {monthOf(season)}
+            </Button>
           </li>
         {/each}
       </ul>

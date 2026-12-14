@@ -38,8 +38,8 @@
     {/key}
   {/if}
   <div>
-    <Button variant="link" class="px-0" href={`/${locale}/pvp/fights`}
-      >{m.pvp_fights_title()}</Button
-    >
+    <Button variant="link" class="px-0" href={`/${locale}/pvp/fights`}>
+      {m.pvp_fights_title()}
+    </Button>
   </div>
 </section>

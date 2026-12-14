@@ -93,9 +93,9 @@
   {:else if data.state === 'none'}
     <form method="post" action="?/create" class="flex flex-col items-start gap-3">
       <p>{m.botarga_none_text()}</p>
-      <Button type="submit" class="min-h-11" data-testid="botarga-create"
-        >{m.botarga_create()}</Button
-      >
+      <Button type="submit" class="min-h-11" data-testid="botarga-create">
+        {m.botarga_create()}
+      </Button>
     </form>
   {:else}
     {@const botarga = data.botarga}

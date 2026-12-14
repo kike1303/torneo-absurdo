@@ -13,7 +13,7 @@
     {m.fight_view_commit()}
   </summary>
   <p class="text-muted-foreground">{m.fight_view_commit_help()}</p>
-  <code class="mt-1 block font-mono break-all select-all" data-testid="fight-commit-value"
-    >{commit}</code
-  >
+  <code class="mt-1 block font-mono break-all select-all" data-testid="fight-commit-value">
+    {commit}
+  </code>
 </details>
