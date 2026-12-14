@@ -164,13 +164,17 @@
       <Button
         variant="outline"
         onclick={() => (amount = String(minBet))}
-        data-testid="bet-amount-min">{m.bet_amount_min()}</Button
+        data-testid="bet-amount-min"
       >
+        {m.bet_amount_min()}
+      </Button>
       <Button
         variant="outline"
         onclick={() => (amount = String(maxStake))}
-        data-testid="bet-amount-max">{m.bet_amount_max()}</Button
+        data-testid="bet-amount-max"
       >
+        {m.bet_amount_max()}
+      </Button>
     </div>
   </div>
 
@@ -199,9 +203,9 @@
       {#if quote.status === 'stale'}
         <div class="flex flex-wrap items-center gap-2">
           <p class="text-muted-foreground">{m.bet_quote_stale()}</p>
-          <Button variant="outline" onclick={onrefreshquote} data-testid="bet-quote-refresh"
-            >{m.bet_quote_refresh()}</Button
-          >
+          <Button variant="outline" onclick={onrefreshquote} data-testid="bet-quote-refresh">
+            {m.bet_quote_refresh()}
+          </Button>
         </div>
       {/if}
     {:else if quote.status === 'below_minimum'}
@@ -226,9 +230,9 @@
       <p class="font-medium">{m.bet_rejected()}</p>
       <p>{rejectionText}</p>
       {#if rejection.exit === 'reload'}
-        <Button variant="outline" onclick={onreload} data-testid="bet-reload"
-          >{m.bet_reload()}</Button
-        >
+        <Button variant="outline" onclick={onreload} data-testid="bet-reload">
+          {m.bet_reload()}
+        </Button>
       {/if}
     </div>
   {/if}

@@ -148,8 +148,9 @@
       {#if liveFight !== null && liveNames !== null}
         <div class="flex flex-wrap items-center gap-2" data-testid="fight-live">
           {#if view.liveBadge}
-            <Badge variant="destructive" data-testid="fight-live-badge">{m.fight_view_live()}</Badge
-            >
+            <Badge variant="destructive" data-testid="fight-live-badge">
+              {m.fight_view_live()}
+            </Badge>
           {/if}
           <p class="font-display font-semibold">
             {liveNames.a}

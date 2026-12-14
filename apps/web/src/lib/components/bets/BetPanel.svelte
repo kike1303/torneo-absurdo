@@ -230,9 +230,9 @@
 
       {#if zone.kind !== 'none' && zone.kind !== 'unavailable'}
         <details class="text-sm" data-testid="bet-explainer">
-          <summary class="flex min-h-11 cursor-pointer items-center font-medium"
-            >{m.bet_explainer_title()}</summary
-          >
+          <summary class="flex min-h-11 cursor-pointer items-center font-medium">
+            {m.bet_explainer_title()}
+          </summary>
           <ul class="flex list-disc flex-col gap-1 ps-5">
             <li>{m.bet_explainer_split()}</li>
             {#if rake !== null}

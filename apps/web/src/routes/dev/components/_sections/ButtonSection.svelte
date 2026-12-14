@@ -19,9 +19,9 @@
       <Button {variant} data-testid={`button-${variant}`}>{variant}</Button>
       <Button {variant} disabled>{variant} disabled</Button>
       <Button {variant} aria-invalid="true">{variant} error</Button>
-      <Button {variant} size="icon" aria-label={`${variant} icon`}
-        ><PlusIcon aria-hidden="true" /></Button
-      >
+      <Button {variant} size="icon" aria-label={`${variant} icon`}>
+        <PlusIcon aria-hidden="true" />
+      </Button>
     </div>
   {/each}
   <div class="flex flex-wrap items-center gap-3">

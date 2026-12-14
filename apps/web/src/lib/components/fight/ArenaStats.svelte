@@ -102,9 +102,9 @@
     {/if}
   </dl>
   <div class="flex items-center gap-3">
-    <Button variant="outline" onclick={copy} data-testid="arena-copy-stats"
-      >{m.arena_copy_stats()}</Button
-    >
+    <Button variant="outline" onclick={copy} data-testid="arena-copy-stats">
+      {m.arena_copy_stats()}
+    </Button>
     <p aria-live="polite" class="text-sm text-muted-foreground" data-testid="arena-copy-status">
       {copied ? m.arena_copied() : manual !== null ? m.arena_copy_failed() : ''}
     </p>
