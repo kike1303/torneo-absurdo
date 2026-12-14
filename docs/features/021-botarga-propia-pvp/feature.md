@@ -2,13 +2,13 @@
 id: "021"
 title: Botarga propia y PvP asíncrono
 type: feature
-status: approved
+status: done
 risk: high
 author: claude
 linear: TA-60
 depends_on: ["011", "012", "016", "020"]
 created: 2026-11-09
-updated: 2026-11-14
+updated: 2026-12-14
 ---
 
 # Botarga propia y PvP asíncrono

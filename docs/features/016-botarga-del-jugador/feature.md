@@ -2,13 +2,13 @@
 id: "016"
 title: Botarga del jugador con varios especiales y animaciones
 type: feature
-status: approved
+status: done
 risk: medium
 author: claude
 linear: TA-55
 depends_on: ["003", "015"]
 created: 2026-11-05
-updated: 2026-11-13
+updated: 2026-12-14
 ---
 
 # Botarga del jugador con varios especiales y animaciones
