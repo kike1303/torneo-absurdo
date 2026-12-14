@@ -2,13 +2,13 @@
 id: "022"
 title: Vestuario 3D (accesorios, trajes y recolor)
 type: feature
-status: approved
+status: done
 risk: low
 author: claude
 linear: TA-73
 depends_on: ["013", "016"]
 created: 2026-11-10
-updated: 2026-11-10
+updated: 2026-12-14
 ---
 
 # Vestuario 3D (accesorios, trajes y recolor)
