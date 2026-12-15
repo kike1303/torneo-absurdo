@@ -88,7 +88,7 @@ test('RF-A8: the switcher changes the theme live and writes the cookie', async (
 
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   await expect(page.locator('meta[name="color-scheme"]')).toHaveAttribute('content', 'light');
-  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#ffffff');
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#f6efe3');
   expect(navigations).toEqual([]);
   expect(await page.evaluate(() => (window as unknown as { __docId?: string }).__docId)).toBe(
     'rf-a8',

@@ -52,7 +52,7 @@
       <Button
         {...props}
         variant="ghost"
-        class="px-2.5 lg:px-3"
+        class="min-w-11 px-2.5 lg:px-3"
         aria-label={m.locale_switcher_current({ name: names[current]() })}
         data-testid="locale-switcher"
       >

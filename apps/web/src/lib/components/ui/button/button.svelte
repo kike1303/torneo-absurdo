@@ -9,7 +9,7 @@
     variants: {
       variant: {
         default:
-          'bg-brand text-on-brand lip-brand hover:bg-[color-mix(in_oklch,var(--brand),white_8%)] active:not-aria-[haspopup]:lip-pressed',
+          'bg-primary text-primary-foreground lip-brand hover:bg-[color-mix(in_oklch,var(--primary),white_8%)] active:not-aria-[haspopup]:lip-pressed',
         coin: 'bg-coin text-on-coin lip-coin hover:bg-[color-mix(in_oklch,var(--coin),white_8%)] active:not-aria-[haspopup]:lip-pressed',
         outline:
           'border-[1.5px] border-input bg-card text-foreground lip-muted hover:bg-muted active:not-aria-[haspopup]:lip-pressed aria-expanded:bg-muted aria-expanded:text-foreground',
