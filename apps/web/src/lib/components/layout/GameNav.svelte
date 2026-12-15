@@ -11,7 +11,8 @@
   import type { NavSection } from './nav-section.js';
 
   // The navigation of the game (026): a tab bar at the bottom of the phone with the five sections
-  // and a big icon each, and a row of links in the header from `md` up, with replays and friends.
+  // and a big icon each, and a row of links in the header from `xl` up (below, the six links and
+  // the controls do not fit one row), with replays and friends.
   let {
     variant,
     locale,
@@ -53,7 +54,7 @@
 {#if variant === 'bar'}
   <nav
     aria-label={m.nav_label()}
-    class="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card pb-[env(safe-area-inset-bottom)] md:hidden"
+    class="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card pb-[env(safe-area-inset-bottom)] [view-transition-name:tab-bar] xl:hidden"
     data-testid="game-nav-bar"
   >
     <ul class="mx-auto grid max-w-lg grid-cols-5">
@@ -85,7 +86,7 @@
     </ul>
   </nav>
 {:else}
-  <nav aria-label={m.nav_label()} class="hidden md:block" data-testid="game-nav-top">
+  <nav aria-label={m.nav_label()} class="hidden xl:block" data-testid="game-nav-top">
     <ul class="flex items-center gap-1">
       {#each items as item (item.id)}
         {@const on = item.id === current}
@@ -94,7 +95,7 @@
             href={item.href}
             aria-current={on ? 'page' : undefined}
             class={[
-              'inline-flex min-h-11 items-center rounded-md px-3 font-display text-[0.9375rem] font-bold outline-none focus-visible:ring-2 focus-visible:ring-ring',
+              'inline-flex min-h-11 items-center rounded-md px-3 font-display text-[0.9375rem] font-bold whitespace-nowrap outline-none focus-visible:ring-2 focus-visible:ring-ring',
               on ? 'bg-muted text-brand-text' : 'text-muted-foreground hover:text-foreground',
             ]}
           >

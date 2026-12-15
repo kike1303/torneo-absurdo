@@ -34,7 +34,7 @@ La web usa todavía la paleta neutra provisional de ADR-0009 y se ve como un doc
   - `live`: coral, para lo que está en vivo, el daño y las pérdidas.
   - `win`: verde azulado, para victorias y ganancias.
   - `plum`: ciruela, para el narrador.
-- El texto sobre un acento siempre es tinta, nunca blanco.
+- El texto sobre un acento siempre es tinta, nunca blanco. La excepción es `plum` en Fieltro: la tinta no llega a AA sobre ese ciruela, así que va color papel (`on-plum`).
 - Bricolage Grotesque 800 para títulos, nombres y cifras (`tabular-nums`), e Inter 400–700 para el texto. Ambas autoalojadas con `@fontsource-variable` (ADR-0009 D8).
 - Radios de 8, 12, 16 y 20 px. Sin sombras en las tarjetas: se separan con la **costura**, un borde discontinuo de 1,5 px que recuerda el hilo de las botargas.
 - Cada peleador tiene un color de identidad (`fighter-<slug>`) para su barra de vida y su lado.

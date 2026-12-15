@@ -59,6 +59,8 @@ const TEXT_PAIRS: [string, string][] = [
   ['live-text', 'card'],
   ['win-text', 'background'],
   ['win-text', 'card'],
+  // The active link of the top navigation.
+  ['brand-text', 'muted'],
 ];
 const UI_PAIRS: [string, string][] = [
   ['ring', 'background'],
@@ -67,6 +69,8 @@ const UI_PAIRS: [string, string][] = [
   ['arena-hp', 'arena-hp-lost'],
   ['line-strong', 'background'],
   ['line-strong', 'card'],
+  // The border of the coin pill.
+  ['coin-text', 'background'],
 ];
 
 const toRgb = converter('rgb');

@@ -10,7 +10,7 @@
   import ThemeSwitcher from './ThemeSwitcher.svelte';
 
   // 008 RF-D5: "Sign in", or the alias and the balance, or the session error state. 026: the bar
-  // of a game, with the logo, the sections from `md` up and the coins always in sight.
+  // of a game, with the logo, the sections from `xl` up and the coins always in sight.
   let {
     theme,
     session = 'none',
@@ -34,7 +34,7 @@
 </script>
 
 <header
-  class="sticky top-0 z-40 border-b border-border bg-background"
+  class="sticky top-0 z-40 border-b border-border bg-background [view-transition-name:app-header]"
   aria-label={m.header_label()}
 >
   <div class="mx-auto flex max-w-6xl items-center gap-3 px-4 py-2">

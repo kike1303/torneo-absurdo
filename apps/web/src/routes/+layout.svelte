@@ -1,6 +1,7 @@
 <script lang="ts">
   import '../app.css';
   import { onMount } from 'svelte';
+  import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
   import AppHeader from '#lib/components/layout/AppHeader.svelte';
   import { sectionOf } from '#lib/components/layout/nav-section.js';
   import { onNavigate } from '$app/navigation';
@@ -44,6 +45,11 @@
   });
 </script>
 
+<svelte:head>
+  <!-- ADR-0009 D8: only the main font is preloaded, and only its latin subset. -->
+  <link rel="preload" as="font" type="font/woff2" href={interLatin} crossorigin="anonymous" />
+</svelte:head>
+
 <a
   href="#main"
   class="sr-only rounded-md bg-background px-4 py-3 text-foreground outline-none focus:not-sr-only focus:fixed focus:start-2 focus:top-2 focus:z-50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
@@ -58,6 +64,6 @@
   {section}
   onThemeSave={data.user ? (choice) => saveThemePreference(getLocale(), choice) : undefined}
 />
-<main id="main" class="mx-auto max-w-6xl px-4 pt-6 pb-28 md:pt-8 md:pb-12">
+<main id="main" class="mx-auto max-w-6xl px-4 pt-6 pb-28 md:pt-8 xl:pb-12">
   {@render children()}
 </main>

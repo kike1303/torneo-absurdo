@@ -52,12 +52,12 @@
       <Button
         {...props}
         variant="ghost"
-        class="min-w-11 px-2.5 lg:px-3"
+        class="min-w-11 px-2.5 2xl:px-3"
         aria-label={m.locale_switcher_current({ name: names[current]() })}
         data-testid="locale-switcher"
       >
         <LanguagesIcon aria-hidden="true" />
-        <span class="hidden lg:inline" lang={current}>{names[current]()}</span>
+        <span class="hidden 2xl:inline" lang={current}>{names[current]()}</span>
       </Button>
     {/snippet}
   </DropdownMenu.Trigger>
