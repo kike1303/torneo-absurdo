@@ -1,5 +1,7 @@
 /*
- * Design tokens (ADR-0009 D1). Provisional neutral palette until the visual identity exists.
+ * Design tokens (ADR-0009 D1). The visual identity of 026: the Noche (dark) and Fieltro (light)
+ * themes of the Claude Design proposal, ink with a hint of purple and warm felt paper, with three
+ * accents taken from the botargas: brand orange, coin gold and the coral of what is live.
  * Primitives (`--palette-*`) are used only in this file. Contrast pairs are verified by
  * `tokens.test.ts` (test 3); `theme-color.ts` mirrors `--background` of each theme.
  */
@@ -7,106 +9,165 @@
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
 :root {
-  --palette-neutral-50: oklch(1 0 0);
-  --palette-neutral-100: oklch(0.985 0 0);
-  --palette-neutral-150: oklch(0.96 0 0);
-  --palette-neutral-200: oklch(0.922 0 0);
-  --palette-neutral-300: oklch(0.75 0 0);
-  --palette-neutral-350: oklch(0.7 0 0);
-  --palette-neutral-450: oklch(0.6 0 0);
-  --palette-neutral-500: oklch(0.52 0 0);
-  --palette-neutral-550: oklch(0.5 0 0);
-  --palette-neutral-600: oklch(0.48 0 0);
-  --palette-neutral-750: oklch(0.3 0 0);
-  --palette-neutral-800: oklch(0.269 0 0);
-  --palette-neutral-850: oklch(0.205 0 0);
-  --palette-neutral-950: oklch(0.145 0 0);
+  /* Noche */
+  --palette-night-000: #161320;
+  --palette-night-100: #1f1b2b;
+  --palette-night-200: #2a2538;
+  --palette-night-line: #3a3449;
+  --palette-night-line-strong: #756c8e;
+  --palette-night-ink: #f7f1e6;
+  --palette-night-ink-muted: #b5adc2;
+  --palette-night-ink-faint: #857c96;
+  --palette-night-on: #1b1726;
+  --palette-night-brand: #f47b2a;
+  --palette-night-coin: #f5b742;
+  --palette-night-live: #f26a4b;
+  --palette-night-win: #3cbfb0;
+  --palette-night-plum: #9b7fc2;
 
-  --palette-red-200: oklch(0.88 0.05 25);
-  --palette-red-400: oklch(0.7 0.18 22);
-  --palette-red-600: oklch(0.5 0.19 27);
-  --palette-red-800: oklch(0.36 0.08 25);
+  /* Fieltro */
+  --palette-felt-000: #f6efe3;
+  --palette-felt-100: #fffcf6;
+  --palette-felt-200: #ece3d4;
+  --palette-felt-line: #d9cebb;
+  --palette-felt-line-strong: #8f8270;
+  --palette-felt-ink: #1e1a2a;
+  --palette-felt-ink-muted: #5e566b;
+  /* Decorative only on felt (3.2:1): never text. */
+  --palette-felt-ink-faint: #8a8296;
+  --palette-felt-brand: #e46a17;
+  --palette-felt-brand-text: #a84a0c;
+  --palette-felt-coin: #e9a823;
+  --palette-felt-coin-text: #7d5504;
+  --palette-felt-live: #e8604a;
+  --palette-felt-live-text: #a83524;
+  --palette-felt-win: #2a9d91;
+  --palette-felt-win-text: #16695f;
+  --palette-felt-plum: #7a5fa8;
 
-  --palette-green-400: oklch(0.72 0.17 145);
-  --palette-green-600: oklch(0.52 0.15 145);
-
-  --palette-amber-400: oklch(0.8 0.16 75);
-  --palette-amber-600: oklch(0.6 0.15 65);
-
-  --palette-slate-50: oklch(0.97 0.005 250);
-  --palette-slate-100: oklch(0.96 0.005 250);
-  --palette-slate-900: oklch(0.2 0.01 250);
-  --palette-slate-950: oklch(0.18 0.01 250);
+  /* Identity color of each fighter, by suit: its HP bar and its side (same in both themes). */
+  --fighter-rat: #9a8fb0;
+  --fighter-ogre: #e5712a;
+  --fighter-plumber: #4fa86a;
+  --fighter-hedgehog: #6fb4d6;
+  --fighter-yeti: #b3cae9;
+  --fighter-gorilla: #f6a227;
+  --fighter-washer: #508ab6;
+  --fighter-gnome: #e19866;
+  --fighter-goo: #f9629d;
+  --fighter-ninja: #b1b83a;
+  --fighter-astronaut: #c9bfb2;
+  --fighter-eggplant: #b48bc9;
+  --fighter-pinata: #cc5940;
+  --fighter-clown: #f59f69;
+  --fighter-mop: #aba792;
+  --fighter-base: #8fd3e8;
 
   /* Durations live outside @theme so reduced motion can zero them at runtime (D1, D6). */
   --duration-fast: 120ms;
   --duration-base: 200ms;
   --duration-slow: 320ms;
 
-  --radius: 0.625rem;
+  --radius: 0.75rem;
 }
 
 :root,
 [data-theme='light'] {
-  --background: var(--palette-neutral-50);
-  --foreground: var(--palette-neutral-950);
-  --card: var(--palette-neutral-50);
-  --card-foreground: var(--palette-neutral-950);
-  --popover: var(--palette-neutral-50);
-  --popover-foreground: var(--palette-neutral-950);
-  --primary: var(--palette-neutral-850);
-  --primary-foreground: var(--palette-neutral-100);
-  --secondary: var(--palette-neutral-150);
-  --secondary-foreground: var(--palette-neutral-850);
-  --muted: var(--palette-neutral-150);
-  --muted-foreground: var(--palette-neutral-600);
-  --accent: var(--palette-neutral-150);
-  --accent-foreground: var(--palette-neutral-850);
-  --destructive: var(--palette-red-600);
-  --destructive-foreground: var(--palette-neutral-100);
-  --border: var(--palette-neutral-200);
-  --input: var(--palette-neutral-450);
-  --ring: var(--palette-neutral-550);
+  --background: var(--palette-felt-000);
+  --foreground: var(--palette-felt-ink);
+  --card: var(--palette-felt-100);
+  --card-foreground: var(--palette-felt-ink);
+  --popover: var(--palette-felt-100);
+  --popover-foreground: var(--palette-felt-ink);
+  --primary: var(--palette-felt-brand);
+  --primary-foreground: var(--palette-felt-ink);
+  --secondary: var(--palette-felt-200);
+  --secondary-foreground: var(--palette-felt-ink);
+  --muted: var(--palette-felt-200);
+  --muted-foreground: var(--palette-felt-ink-muted);
+  --accent: var(--palette-felt-200);
+  --accent-foreground: var(--palette-felt-ink);
+  --destructive: var(--palette-felt-live);
+  --destructive-foreground: var(--palette-felt-ink);
+  --border: var(--palette-felt-line);
+  --input: var(--palette-felt-line-strong);
+  --ring: var(--palette-felt-brand-text);
 
-  --arena-bg: var(--palette-slate-100);
-  --arena-hp: var(--palette-green-600);
-  --arena-hp-lost: var(--palette-red-200);
-  --arena-crit: var(--palette-amber-600);
-  --arena-text: var(--palette-slate-900);
+  --line-strong: var(--palette-felt-line-strong);
+  --ink-faint: var(--palette-felt-ink-faint);
+  --brand: var(--palette-felt-brand);
+  --brand-text: var(--palette-felt-brand-text);
+  --on-brand: var(--palette-felt-ink);
+  --coin: var(--palette-felt-coin);
+  --coin-text: var(--palette-felt-coin-text);
+  --on-coin: var(--palette-felt-ink);
+  --live: var(--palette-felt-live);
+  --live-text: var(--palette-felt-live-text);
+  --on-live: var(--palette-felt-ink);
+  --win: var(--palette-felt-win);
+  --win-text: var(--palette-felt-win-text);
+  --on-win: var(--palette-felt-ink);
+  --plum: var(--palette-felt-plum);
+  --on-plum: var(--palette-felt-100);
+
+  --arena-bg: var(--palette-felt-200);
+  --arena-hp: var(--palette-felt-win-text);
+  --arena-hp-lost: var(--palette-felt-line);
+  --arena-crit: var(--palette-felt-coin);
+  --arena-text: var(--palette-felt-ink);
 }
 
 [data-theme='dark'] {
-  --background: var(--palette-neutral-950);
-  --foreground: var(--palette-neutral-100);
-  --card: var(--palette-neutral-850);
-  --card-foreground: var(--palette-neutral-100);
-  --popover: var(--palette-neutral-850);
-  --popover-foreground: var(--palette-neutral-100);
-  --primary: var(--palette-neutral-200);
-  --primary-foreground: var(--palette-neutral-850);
-  --secondary: var(--palette-neutral-800);
-  --secondary-foreground: var(--palette-neutral-100);
-  --muted: var(--palette-neutral-800);
-  --muted-foreground: var(--palette-neutral-300);
-  --accent: var(--palette-neutral-800);
-  --accent-foreground: var(--palette-neutral-100);
-  --destructive: var(--palette-red-400);
-  --destructive-foreground: var(--palette-neutral-950);
-  --border: var(--palette-neutral-750);
-  --input: var(--palette-neutral-500);
-  --ring: var(--palette-neutral-350);
+  --background: var(--palette-night-000);
+  --foreground: var(--palette-night-ink);
+  --card: var(--palette-night-100);
+  --card-foreground: var(--palette-night-ink);
+  --popover: var(--palette-night-100);
+  --popover-foreground: var(--palette-night-ink);
+  --primary: var(--palette-night-brand);
+  --primary-foreground: var(--palette-night-on);
+  --secondary: var(--palette-night-200);
+  --secondary-foreground: var(--palette-night-ink);
+  --muted: var(--palette-night-200);
+  --muted-foreground: var(--palette-night-ink-muted);
+  --accent: var(--palette-night-200);
+  --accent-foreground: var(--palette-night-ink);
+  --destructive: var(--palette-night-live);
+  --destructive-foreground: var(--palette-night-on);
+  --border: var(--palette-night-line);
+  --input: var(--palette-night-line-strong);
+  --ring: var(--palette-night-brand);
 
-  --arena-bg: var(--palette-slate-950);
-  --arena-hp: var(--palette-green-400);
-  --arena-hp-lost: var(--palette-red-800);
-  --arena-crit: var(--palette-amber-400);
-  --arena-text: var(--palette-slate-50);
+  --line-strong: var(--palette-night-line-strong);
+  --ink-faint: var(--palette-night-ink-faint);
+  --brand: var(--palette-night-brand);
+  --brand-text: var(--palette-night-brand);
+  --on-brand: var(--palette-night-on);
+  --coin: var(--palette-night-coin);
+  --coin-text: var(--palette-night-coin);
+  --on-coin: var(--palette-night-on);
+  --live: var(--palette-night-live);
+  --live-text: var(--palette-night-live);
+  --on-live: var(--palette-night-on);
+  --win: var(--palette-night-win);
+  --win-text: var(--palette-night-win);
+  --on-win: var(--palette-night-on);
+  --plum: var(--palette-night-plum);
+  --on-plum: var(--palette-night-on);
+
+  --arena-bg: var(--palette-night-100);
+  --arena-hp: var(--palette-night-win);
+  --arena-hp-lost: var(--palette-night-200);
+  --arena-crit: var(--palette-night-coin);
+  --arena-text: var(--palette-night-ink);
 }
 
 @theme {
   --font-sans:
-    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --font-display: var(--font-sans);
+    'Inter Variable', 'Inter Fallback', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+    Arial, sans-serif;
+  --font-display:
+    'Bricolage Grotesque Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
   --ease-out-arena: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -135,14 +196,70 @@
   --color-arena-hp-lost: var(--arena-hp-lost);
   --color-arena-crit: var(--arena-crit);
   --color-arena-text: var(--arena-text);
+  --color-line-strong: var(--line-strong);
+  --color-ink-faint: var(--ink-faint);
+  --color-brand: var(--brand);
+  --color-brand-text: var(--brand-text);
+  --color-on-brand: var(--on-brand);
+  --color-coin: var(--coin);
+  --color-coin-text: var(--coin-text);
+  --color-on-coin: var(--on-coin);
+  --color-live: var(--live);
+  --color-live-text: var(--live-text);
+  --color-on-live: var(--on-live);
+  --color-win: var(--win);
+  --color-win-text: var(--win-text);
+  --color-on-win: var(--on-win);
+  --color-plum: var(--plum);
+  --color-on-plum: var(--on-plum);
 
   --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 4px);
+  --radius-xl: calc(var(--radius) + 8px);
 
   --shadow-card: 0 1px 3px 0 color-mix(in oklch, var(--foreground) 10%, transparent);
   --shadow-glow: 0 0 0 4px color-mix(in oklch, var(--ring) 35%, transparent);
+}
+
+/*
+ * The language of 026. The stitch is the motif of the brand: a dashed border like the thread of a
+ * botarga, in place of shadows. The lip is the bottom edge of a game button, which sinks on press.
+ */
+@utility stitch {
+  border: 1.5px dashed var(--border);
+}
+@utility stitch-strong {
+  border: 1.5px dashed var(--line-strong);
+}
+@utility lip-brand {
+  box-shadow: 0 4px 0 color-mix(in oklch, var(--brand), black 38%);
+}
+@utility lip-coin {
+  box-shadow: 0 4px 0 color-mix(in oklch, var(--coin), black 40%);
+}
+@utility lip-live {
+  box-shadow: 0 4px 0 color-mix(in oklch, var(--live), black 40%);
+}
+@utility lip-muted {
+  box-shadow: 0 4px 0 var(--border);
+}
+@utility lip-pressed {
+  box-shadow: 0 1px 0 transparent;
+  translate: 0 3px;
+}
+@utility game-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 0.98;
+}
+@utility game-label {
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 @layer base {
@@ -153,6 +270,62 @@
     background-color: var(--background);
     color: var(--foreground);
     font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+  /* Below `xl` the fixed tab bar never covers the focus (WCAG 2.4.11). The header scrolls away
+   * with the page: a sticky one covered the targets under it (axe target-size). */
+  html {
+    scroll-padding-top: 1rem;
+    scroll-padding-bottom: 5.5rem;
+  }
+  @media (width >= 80rem) {
+    html {
+      scroll-padding-bottom: 1rem;
+    }
+  }
+  ::selection {
+    background-color: var(--brand);
+    color: var(--on-brand);
+  }
+}
+
+/*
+ * Metric fallback for Inter while it loads (ADR-0009 D8): Arial resized to Inter's metrics, so
+ * the text does not jump when the real font arrives.
+ */
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial');
+  size-adjust: 107.4%;
+  ascent-override: 90.2%;
+  descent-override: 22.48%;
+  line-gap-override: 0%;
+}
+
+/* 026: screens slide in like a game; the header and the tab bar (their own view-transition-name)
+ * stay put. */
+::view-transition-old(root) {
+  animation: var(--duration-base) ease-in both screen-out;
+}
+::view-transition-new(root) {
+  animation: var(--duration-slow) var(--ease-out-arena) both screen-in;
+}
+@keyframes screen-out {
+  to {
+    opacity: 0;
+    translate: 0 -6px;
+  }
+}
+@keyframes screen-in {
+  from {
+    opacity: 0;
+    translate: 0 10px;
   }
 }
 
@@ -163,6 +336,11 @@
     --duration-base: 0ms;
     --duration-slow: 0ms;
     --default-transition-duration: 0ms;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
   *,
   *::before,

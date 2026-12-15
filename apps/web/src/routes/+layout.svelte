@@ -1,7 +1,10 @@
 <script lang="ts">
   import '../app.css';
   import { onMount } from 'svelte';
+  import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
   import AppHeader from '#lib/components/layout/AppHeader.svelte';
+  import { sectionOf } from '#lib/components/layout/nav-section.js';
+  import { onNavigate } from '$app/navigation';
   import { page } from '$app/state';
   import { saveThemePreference } from '#lib/features/account/preferences.js';
   import { isSafeNext } from '#lib/features/auth/next.js';
@@ -20,12 +23,32 @@
     return `${login}?next=${encodeURIComponent(path)}`;
   });
 
+  const section = $derived(sectionOf(page.url.pathname, getLocale()));
+
+  // 026: a game changes screen, it does not reload a page. The View Transitions API crossfades
+  // them where the browser has it; with reduced motion the CSS of tokens.css cancels it.
+  onNavigate((navigation) => {
+    if (!document.startViewTransition) return;
+    if (navigation.from?.url.pathname === navigation.to?.url.pathname) return;
+    return new Promise((resolve) => {
+      document.startViewTransition(async () => {
+        resolve();
+        await navigation.complete;
+      });
+    });
+  });
+
   onMount(() => {
     initTheme(data.theme);
     // Hydration signal for e2e (TA-12): set only after mount, never present in the SSR HTML.
     document.documentElement.dataset.hydrated = '';
   });
 </script>
+
+<svelte:head>
+  <!-- ADR-0009 D8: only the main font is preloaded, and only its latin subset. -->
+  <link rel="preload" as="font" type="font/woff2" href={interLatin} crossorigin="anonymous" />
+</svelte:head>
 
 <a
   href="#main"
@@ -38,8 +61,9 @@
   session={data.session}
   user={data.user}
   {loginHref}
+  {section}
   onThemeSave={data.user ? (choice) => saveThemePreference(getLocale(), choice) : undefined}
 />
-<main id="main" class="mx-auto max-w-5xl px-4 py-8">
+<main id="main" class="mx-auto max-w-6xl px-4 pt-6 pb-28 md:pt-8 xl:pb-12">
   {@render children()}
 </main>

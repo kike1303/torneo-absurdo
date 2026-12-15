@@ -45,12 +45,32 @@ const TEXT_PAIRS: [string, string][] = [
   ['accent-foreground', 'accent'],
   ['destructive-foreground', 'destructive'],
   ['arena-text', 'arena-bg'],
+  // 026: text on each accent, and each accent as text on the page and on a card.
+  ['on-brand', 'brand'],
+  ['on-coin', 'coin'],
+  ['on-live', 'live'],
+  ['on-win', 'win'],
+  ['on-plum', 'plum'],
+  ['brand-text', 'background'],
+  ['brand-text', 'card'],
+  ['coin-text', 'background'],
+  ['coin-text', 'card'],
+  ['live-text', 'background'],
+  ['live-text', 'card'],
+  ['win-text', 'background'],
+  ['win-text', 'card'],
+  // The active link of the top navigation.
+  ['brand-text', 'muted'],
 ];
 const UI_PAIRS: [string, string][] = [
   ['ring', 'background'],
   ['input', 'background'],
   ['arena-hp', 'arena-bg'],
   ['arena-hp', 'arena-hp-lost'],
+  ['line-strong', 'background'],
+  ['line-strong', 'card'],
+  // The border of the coin pill.
+  ['coin-text', 'background'],
 ];
 
 const toRgb = converter('rgb');

@@ -617,5 +617,14 @@
   "shop_none_text": "Primero crea tu botarga para comprarle cosas.",
   "shop_load_error": "No pudimos cargar la tienda.",
   "shop_home_link": "Tienda",
-  "shop_retry": "Reintentar"
+  "shop_retry": "Reintentar",
+  "nav_label": "Secciones",
+  "nav_arena": "Arena",
+  "nav_botarga": "Mi botarga",
+  "nav_shop": "Tienda",
+  "nav_rankings": "Rankings",
+  "nav_me": "Yo",
+  "nav_replays": "Repeticiones",
+  "nav_friends": "Amigos",
+  "nav_pvp": "PvP"
 }
