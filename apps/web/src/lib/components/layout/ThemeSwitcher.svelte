@@ -45,12 +45,13 @@
     {#snippet child({ props })}
       <Button
         {...props}
-        variant="outline"
+        variant="ghost"
+        class="px-2.5 lg:px-3"
         aria-label={m.theme_switcher_current({ name: names[current]() })}
         data-testid="theme-switcher"
       >
         <CurrentIcon aria-hidden="true" />
-        <span>{names[current]()}</span>
+        <span class="hidden lg:inline">{names[current]()}</span>
       </Button>
     {/snippet}
   </DropdownMenu.Trigger>

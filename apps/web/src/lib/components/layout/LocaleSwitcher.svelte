@@ -51,12 +51,13 @@
     {#snippet child({ props })}
       <Button
         {...props}
-        variant="outline"
+        variant="ghost"
+        class="px-2.5 lg:px-3"
         aria-label={m.locale_switcher_current({ name: names[current]() })}
         data-testid="locale-switcher"
       >
         <LanguagesIcon aria-hidden="true" />
-        <span lang={current}>{names[current]()}</span>
+        <span class="hidden lg:inline" lang={current}>{names[current]()}</span>
       </Button>
     {/snippet}
   </DropdownMenu.Trigger>

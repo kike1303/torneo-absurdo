@@ -2,6 +2,8 @@
   import '../app.css';
   import { onMount } from 'svelte';
   import AppHeader from '#lib/components/layout/AppHeader.svelte';
+  import { sectionOf } from '#lib/components/layout/nav-section.js';
+  import { onNavigate } from '$app/navigation';
   import { page } from '$app/state';
   import { saveThemePreference } from '#lib/features/account/preferences.js';
   import { isSafeNext } from '#lib/features/auth/next.js';
@@ -18,6 +20,21 @@
     const path = page.url.pathname;
     if (page.error || path.endsWith('/login') || !isSafeNext(path)) return login;
     return `${login}?next=${encodeURIComponent(path)}`;
+  });
+
+  const section = $derived(sectionOf(page.url.pathname, getLocale()));
+
+  // 026: a game changes screen, it does not reload a page. The View Transitions API crossfades
+  // them where the browser has it; with reduced motion the CSS of tokens.css cancels it.
+  onNavigate((navigation) => {
+    if (!document.startViewTransition) return;
+    if (navigation.from?.url.pathname === navigation.to?.url.pathname) return;
+    return new Promise((resolve) => {
+      document.startViewTransition(async () => {
+        resolve();
+        await navigation.complete;
+      });
+    });
   });
 
   onMount(() => {
@@ -38,8 +55,9 @@
   session={data.session}
   user={data.user}
   {loginHref}
+  {section}
   onThemeSave={data.user ? (choice) => saveThemePreference(getLocale(), choice) : undefined}
 />
-<main id="main" class="mx-auto max-w-5xl px-4 py-8">
+<main id="main" class="mx-auto max-w-6xl px-4 pt-6 pb-28 md:pt-8 md:pb-12">
   {@render children()}
 </main>
