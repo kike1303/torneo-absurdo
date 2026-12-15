@@ -1,0 +1,8 @@
+{
+  "source": "tripo",
+  "source_sha256": "f920dc2dae3ae4fb2f96b87de0da804b591cd3645a3edf62043af8b1167b8aed",
+  "pipeline": "docs/guides/flujo-personajes-3d.md",
+  "made_from": "final-hedgehog.glb",
+  "made_from_sha256": "727d545686a4813640f342722750010b9b9808e4d95e627585b3ed3c3970553a",
+  "chosen_by_owner": "2026-12-14"
+}

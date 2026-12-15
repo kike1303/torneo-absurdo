@@ -1,0 +1,116 @@
+{
+  "fit": {
+    "head": {
+      "scale": [
+        1.155,
+        1.024,
+        1.237
+      ],
+      "offset": [
+        0.0,
+        0,
+        0.0308
+      ]
+    },
+    "chest": {
+      "scale": [
+        1.167,
+        0.952,
+        1.105
+      ],
+      "offset": [
+        0.0,
+        0,
+        -0.006
+      ]
+    },
+    "hips": {
+      "scale": [
+        1.024,
+        0.864,
+        1.076
+      ],
+      "offset": [
+        0.0,
+        0,
+        -0.0039
+      ]
+    },
+    "hands": {
+      "scale": [
+        1.002,
+        1.002,
+        1.002
+      ],
+      "offset": [
+        0.0,
+        0,
+        -0.0
+      ]
+    },
+    "feet": {
+      "scale": [
+        1.046,
+        1.043,
+        1.009
+      ],
+      "offset": [
+        -0.0032,
+        0,
+        -0.0023
+      ]
+    }
+  },
+  "zones": [
+    {
+      "id": "z1",
+      "label": "Cuerpo",
+      "color": "#FD7A2B",
+      "share": 0.673,
+      "pick": true
+    },
+    {
+      "id": "z2",
+      "label": "Bigote y cejas",
+      "color": "#8E8B86",
+      "share": 0.095,
+      "pick": true
+    },
+    {
+      "id": "z3",
+      "label": "Short",
+      "color": "#165537",
+      "share": 0.067,
+      "pick": true
+    },
+    {
+      "id": "z4",
+      "label": "Negro (boca, pupilas)",
+      "color": "#130C09",
+      "share": 0.053,
+      "pick": false
+    },
+    {
+      "id": "z5",
+      "label": "Interior del tubo",
+      "color": "#4B1C0A",
+      "share": 0.043,
+      "pick": false,
+      "follows": "z1"
+    },
+    {
+      "id": "z6",
+      "label": "Costuras",
+      "color": "#F0C07D",
+      "share": 0.037,
+      "pick": false
+    },
+    {
+      "id": "z7",
+      "label": "Blanco (ojos)",
+      "color": "#F7F0E8",
+      "share": 0.032,
+      "pick": false
+    }
+  ]
+}

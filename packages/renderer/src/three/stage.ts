@@ -29,7 +29,7 @@ import type { RendererTheme, Stage, StageSetup } from '../player/types.ts';
 import { GROUND_Y, type DamageNumberEffect, type Scene } from '../scene/types.ts';
 import { SIDES, type Side } from '../timeline/types.ts';
 import { createFighter, type Fighter3d } from './fighter.ts';
-import { loadBotarga, type Botarga } from './load.ts';
+import { disposeBotarga, loadBotarga, type Botarga, type PreparedBotarga } from './load.ts';
 import { createOverlay, type Overlay } from './overlay.ts';
 import { createPacer } from './pacer.ts';
 import type { BotargaModel } from './types.ts';
@@ -101,7 +101,11 @@ function blobAlpha(): DataTexture {
   return texture;
 }
 
-export function createThreeStage(container: HTMLElement, model: BotargaModel): Stage {
+export function createThreeStage(
+  container: HTMLElement,
+  model: BotargaModel,
+  prepared?: PreparedBotarga,
+): Stage {
   let world: World | null = null;
   let theme: RendererTheme | null = null;
   let botarga: Botarga | null = null;
@@ -308,7 +312,9 @@ export function createThreeStage(container: HTMLElement, model: BotargaModel): S
       });
     },
     async loadAssets() {
-      const next = botarga ?? (await loadBotarga(model));
+      // A botarga the host loaded ahead (025) when it is for this very model, else load it now.
+      const ahead = prepared?.model === model ? prepared.take() : null;
+      const next = botarga ?? (await (ahead ?? loadBotarga(model)));
       if (destroyed) return;
       botarga = next;
       disposeFighters();
@@ -374,18 +380,7 @@ export function createThreeStage(container: HTMLElement, model: BotargaModel): S
         w.renderer.forceContextLoss();
       }
       if (botarga !== null) {
-        for (const texture of botarga.faces.values()) texture.dispose();
-        for (const gltf of [botarga.gltf, ...botarga.extras]) {
-          gltf.scene.traverse((node) => {
-            const mesh = node as Mesh;
-            if (!mesh.isMesh) return;
-            mesh.geometry.dispose();
-            const material = mesh.material as MeshStandardMaterial;
-            for (const map of [material.map, material.normalMap, material.roughnessMap])
-              map?.dispose();
-            material.dispose();
-          });
-        }
+        disposeBotarga(botarga);
         botarga = null;
       }
     },

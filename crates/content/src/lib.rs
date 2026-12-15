@@ -51,6 +51,7 @@ pub struct Character {
     archetype: String,
     rivals: Vec<String>,
     sprites: Option<String>,
+    model: Option<String>,
 }
 
 impl Character {
@@ -77,6 +78,13 @@ impl Character {
     #[must_use]
     pub fn sprites(&self) -> Option<&str> {
         self.sprites.as_deref()
+    }
+
+    /// Slug of its 3D suit in `content/models/skins/` (025); the pattern and the existence are
+    /// checked by the web build (`apps/web/vite/fighter-lore.ts`), not here.
+    #[must_use]
+    pub fn model(&self) -> Option<&str> {
+        self.model.as_deref()
     }
 
     #[must_use]
@@ -188,6 +196,7 @@ fn load_character(root: &Path, dir: &str, ruleset: &Ruleset) -> Result<Character
         archetype,
         rivals,
         sprites,
+        model,
     } = file.into_parts();
     spec.validate(ruleset)
         .map_err(|source| ContentError::Spec {
@@ -200,6 +209,7 @@ fn load_character(root: &Path, dir: &str, ruleset: &Ruleset) -> Result<Character
         archetype,
         rivals,
         sprites,
+        model,
     })
 }
 

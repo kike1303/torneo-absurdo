@@ -9,6 +9,7 @@ import type {
 } from '../look/types.ts';
 import type { FaceCode, FighterCosmetics } from '../model/pose.ts';
 import type { RendererOptions } from '../player/types.ts';
+import type { PreparedBotarga } from './load.ts';
 import type { Side } from '../timeline/types.ts';
 
 export interface BotargaTint {
@@ -62,4 +63,6 @@ export interface BotargaModel {
 
 export interface Renderer3dOptions extends RendererOptions {
   readonly model: BotargaModel;
+  /** From `prepareBotarga(model)` with this same `model` (025): taken instead of loading again. */
+  readonly prepared?: PreparedBotarga;
 }

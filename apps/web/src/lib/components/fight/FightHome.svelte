@@ -18,7 +18,7 @@
   import FightNotice from './FightNotice.svelte';
   import FightResultCard from './FightResultCard.svelte';
   import FightStage from './FightStage.svelte';
-  import { HOUSE_LOOKS } from './botarga-model.js';
+  import { houseLooks, preloadBotargaModel } from './botarga-model.js';
   import RoundClock from './RoundClock.svelte';
 
   interface Props {
@@ -37,6 +37,8 @@
     onpainted: () => void;
     onfailure: (code: RendererErrorCode) => void;
     display: (slug: string, locale: Locale) => FighterDisplay;
+    /** The suit each character wears (025); without it, the house uniform. */
+    model?: (slug: string) => string | null;
     debug: FightDebug | null;
     /** The public counter of the voided fights, if it was read (012 RF22). */
     voidStats?: VoidStats | null;
@@ -58,6 +60,7 @@
     onpainted,
     onfailure,
     display,
+    model = () => null,
     debug,
     voidStats = null,
     panel,
@@ -82,6 +85,17 @@
     return fight === null
       ? { a: '', b: '' }
       : { a: display(fight.a.slug, locale).name, b: display(fight.b.slug, locale).name };
+  });
+  // What each one wears on the stage: the suit of its character (025). Strings first, so a new
+  // summary of the same fight gives the same looks.
+  const stageFighters = $derived(liveFight ?? upcoming);
+  const modelA = $derived(stageFighters === null ? null : model(stageFighters.a.slug));
+  const modelB = $derived(stageFighters === null ? null : model(stageFighters.b.slug));
+  const stageLooks = $derived(houseLooks(modelA, modelB));
+  // The suits weigh about 1 MB each: they start downloading as soon as the fight on the stage is
+  // known (the betting window), not when its events arrive, or a slow network misses t = 0.
+  $effect(() => {
+    if (stageFighters !== null) preloadBotargaModel(stageLooks);
   });
 </script>
 
@@ -186,7 +200,7 @@
           {#key stageFight}
             <FightStage
               fighters={{ a: 'dummy_a', b: 'dummy_b' }}
-              looks={HOUSE_LOOKS}
+              looks={stageLooks}
               displayNames={stageNames}
               live={session}
               showResult={false}

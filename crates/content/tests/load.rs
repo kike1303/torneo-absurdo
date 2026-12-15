@@ -509,3 +509,38 @@ mod sprites {
         assert_eq!(only("sprites-any-string").sprites(), Some("Not An Id!"));
     }
 }
+
+/// 025: `model` names the suit of `content/models/skins/` the character wears. Like `sprites`, it
+/// is outside the engine shape; the web build checks that the suit exists.
+mod model {
+    use super::*;
+
+    fn only(case: &str) -> content::Character {
+        let mut roster = load(case).unwrap_or_else(|e| panic!("{case}: {e:?}"));
+        assert_eq!(roster.len(), 1, "{case}");
+        roster.remove(0)
+    }
+
+    #[test]
+    fn model_is_optional_and_never_reaches_the_spec() {
+        let without = only("valid-solo-base");
+        let with = only("model-link");
+        assert_eq!(without.model(), None);
+        assert_eq!(with.model(), Some("rat"));
+        assert_eq!(with.spec(), without.spec());
+        assert_eq!(
+            canonical_spec_json(with.spec()),
+            canonical_spec_json(without.spec())
+        );
+    }
+
+    #[test]
+    fn model_null_is_invalid_shape() {
+        match error("model-null") {
+            ContentError::InvalidShape { path, .. } => {
+                assert_eq!(path, p("solo-one/character.json"));
+            }
+            other => panic!("{other:?}"),
+        }
+    }
+}

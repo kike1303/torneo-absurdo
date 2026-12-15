@@ -1,0 +1,149 @@
+{
+  "fit": {
+    "head": {
+      "scale": [
+        1.07,
+        0.857,
+        0.856
+      ],
+      "offset": [
+        0.0,
+        0,
+        -0.0231
+      ]
+    },
+    "chest": {
+      "scale": [
+        1.085,
+        0.952,
+        0.951
+      ],
+      "offset": [
+        0.0,
+        0,
+        -0.0102
+      ]
+    },
+    "hips": {
+      "scale": [
+        0.908,
+        0.944,
+        1.317
+      ],
+      "offset": [
+        0.0,
+        0,
+        -0.0497
+      ]
+    },
+    "hands": {
+      "scale": [
+        0.854,
+        0.854,
+        0.854
+      ],
+      "offset": [
+        0.0,
+        0,
+        -0.0
+      ]
+    },
+    "feet": {
+      "scale": [
+        0.904,
+        0.866,
+        0.848
+      ],
+      "offset": [
+        -0.0006,
+        0,
+        -0.0048
+      ]
+    }
+  },
+  "zones": [
+    {
+      "id": "z1",
+      "label": "Pelaje",
+      "color": "#655E73",
+      "share": 0.684,
+      "pick": true
+    },
+    {
+      "id": "z2",
+      "label": "Panza, parches y costuras",
+      "color": "#E5A15C",
+      "share": 0.092,
+      "pick": true
+    },
+    {
+      "id": "z3",
+      "label": "Short",
+      "color": "#3E8483",
+      "share": 0.083,
+      "pick": true
+    },
+    {
+      "id": "z4",
+      "label": "Parche",
+      "color": "#D3445A",
+      "share": 0.062,
+      "pick": true,
+      "only": [
+        "Rata"
+      ]
+    },
+    {
+      "id": "z5",
+      "label": "Blanco (ojos, dientes)",
+      "color": "#F4E8D6",
+      "share": 0.041,
+      "pick": false
+    },
+    {
+      "id": "z6",
+      "label": "Boca oscura",
+      "color": "#281017",
+      "share": 0.029,
+      "pick": false
+    },
+    {
+      "id": "z7",
+      "label": "Negro (nariz, pupilas)",
+      "color": "#302931",
+      "share": 0.009,
+      "pick": false
+    }
+  ],
+  "islands": [
+    {
+      "id": "i1",
+      "label": "Interior de la oreja derecha",
+      "zone": "z4",
+      "center": [
+        -0.173,
+        0.121,
+        0.878
+      ],
+      "radius": 0.14,
+      "pick": false
+    },
+    {
+      "id": "i2",
+      "label": "Interior de la oreja izquierda",
+      "zone": "z4",
+      "center": [
+        0.149,
+        0.077,
+        0.854
+      ],
+      "radius": 0.12,
+      "pick": false
+    }
+  ],
+  "island_map": {
+    "file": "zone-map.png",
+    "material": "Rata",
+    "step": 40
+  }
+}

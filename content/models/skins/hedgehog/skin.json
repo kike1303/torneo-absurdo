@@ -1,0 +1,108 @@
+{
+  "fit": {
+    "head": {
+      "scale": [
+        0.818,
+        0.622,
+        0.654
+      ],
+      "offset": [
+        0.0,
+        -0.1465,
+        0.0782
+      ]
+    },
+    "chest": {
+      "scale": [
+        0.852,
+        1.067,
+        0.933
+      ],
+      "offset": [
+        0.0,
+        0,
+        0.0073
+      ]
+    },
+    "hips": {
+      "scale": [
+        0.837,
+        0.779,
+        1.114
+      ],
+      "offset": [
+        0.0,
+        0,
+        -0.0363
+      ]
+    },
+    "hands": {
+      "scale": [
+        0.948,
+        0.948,
+        0.948
+      ],
+      "offset": [
+        0.0,
+        0,
+        -0.0
+      ]
+    },
+    "feet": {
+      "scale": [
+        1.17,
+        1.008,
+        1.094
+      ],
+      "offset": [
+        0.0065,
+        0,
+        -0.0056
+      ]
+    }
+  },
+  "zones": [
+    {
+      "id": "z1",
+      "color": "#187AB1",
+      "share": 0.374,
+      "pick": true,
+      "label": "Púas azules"
+    },
+    {
+      "id": "z2",
+      "color": "#F5C82A",
+      "share": 0.366,
+      "pick": true,
+      "label": "Púas amarillas"
+    },
+    {
+      "id": "z3",
+      "color": "#65B4CF",
+      "share": 0.183,
+      "pick": true,
+      "label": "Cuerpo"
+    },
+    {
+      "id": "z4",
+      "color": "#F0C786",
+      "share": 0.037,
+      "pick": false,
+      "label": "Paneles"
+    },
+    {
+      "id": "z5",
+      "color": "#CA3729",
+      "share": 0.033,
+      "pick": false,
+      "label": "Short"
+    },
+    {
+      "id": "z6",
+      "color": "#2B2F31",
+      "share": 0.007,
+      "pick": false,
+      "label": "Detalle"
+    }
+  ]
+}

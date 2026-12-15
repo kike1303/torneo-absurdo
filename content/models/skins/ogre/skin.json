@@ -1,0 +1,108 @@
+{
+  "fit": {
+    "head": {
+      "scale": [
+        0.77,
+        0.965,
+        0.781
+      ],
+      "offset": [
+        0.0,
+        0,
+        -0.0118
+      ]
+    },
+    "chest": {
+      "scale": [
+        1.587,
+        1.021,
+        1.603
+      ],
+      "offset": [
+        0.0,
+        0,
+        -0.0335
+      ]
+    },
+    "hips": {
+      "scale": [
+        1.452,
+        0.994,
+        1.614
+      ],
+      "offset": [
+        0.0,
+        0,
+        -0.0223
+      ]
+    },
+    "hands": {
+      "scale": [
+        1.104,
+        1.104,
+        1.104
+      ],
+      "offset": [
+        0.0,
+        0,
+        -0.0
+      ]
+    },
+    "feet": {
+      "scale": [
+        1.098,
+        0.866,
+        1.073
+      ],
+      "offset": [
+        -0.0096,
+        0,
+        -0.0172
+      ]
+    }
+  },
+  "zones": [
+    {
+      "id": "z1",
+      "label": "Pelaje",
+      "color": "#EA7428",
+      "share": 0.76,
+      "pick": true
+    },
+    {
+      "id": "z2",
+      "label": "Short",
+      "color": "#66304C",
+      "share": 0.107,
+      "pick": true
+    },
+    {
+      "id": "z3",
+      "label": "Colmillos y ojos",
+      "color": "#EBD8C1",
+      "share": 0.04,
+      "pick": false
+    },
+    {
+      "id": "z4",
+      "label": "Negro (boca, pupilas)",
+      "color": "#180D0D",
+      "share": 0.035,
+      "pick": false
+    },
+    {
+      "id": "z5",
+      "label": "Manchas",
+      "color": "#A32782",
+      "share": 0.031,
+      "pick": true
+    },
+    {
+      "id": "z6",
+      "label": "Lengua",
+      "color": "#A84151",
+      "share": 0.027,
+      "pick": false
+    }
+  ]
+}

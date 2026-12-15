@@ -21,7 +21,12 @@
   import type { ArenaFighterId, PlaceholderFighterId } from '#lib/features/arena/fighters.js';
   import type { LiveSession } from '#lib/features/fight/live-session.js';
   import type { LocalAssets } from '#lib/features/arena/local-fighters.js';
-  import { loadBotargaModel, preloadBotargaModel, type LookSpecs } from './botarga-model.js';
+  import {
+    loadBotargaModel,
+    lookKey,
+    preloadBotargaModel,
+    type LookSpecs,
+  } from './botarga-model.js';
   import { formatInteger } from '#lib/i18n/format.js';
   import { m } from '#lib/paraglide/messages.js';
   import { getLocale } from '#lib/paraglide/runtime.js';
@@ -145,13 +150,16 @@
   /** Where a replay stood when its context was lost: it comes back there, paused (011 RF21). */
   let resumeT: number | null = null;
 
+  /** The botarga loaded ahead for the current run (025); discarded if no renderer takes it. */
+  let prepared: { discard(): void } | null = null;
+
   interface RendererModule {
     create(container: HTMLElement, options: RendererOptions): RendererHandle;
     isValid(timeline: Timeline): boolean;
   }
 
   /** The layer of `view`, loaded with `import()`: Pixi and the sprites, or Three and the botarga. */
-  async function loadRenderer(): Promise<RendererModule> {
+  async function loadRenderer(id: number): Promise<RendererModule> {
     if (view === '2d') {
       const pixi = await import('@torneo/renderer');
       return {
@@ -163,14 +171,25 @@
     const [three, timelines, model] = await Promise.all([
       renderer,
       import('@torneo/renderer/timeline'),
-      loadBotargaModel(looks, () => renderer),
+      loadBotargaModel(
+        untrack(() => looks),
+        () => renderer,
+      ),
     ]);
+    const dressed = cosmetics === undefined ? model : { ...model, cosmetics };
+    // Fetched and decoded now, while the fight has not begun (025): with two suits, decoding them
+    // only once the events arrive makes a slow phone miss t = 0. A superseded run discards it.
+    const ahead = three.prepareBotarga(dressed);
+    // Only the current run keeps it: an older run that finishes loading late frees its own.
+    if (id === run) {
+      prepared?.discard();
+      prepared = ahead;
+    } else {
+      ahead.discard();
+    }
     return {
       create: (container, options) =>
-        three.createRenderer3d(container, {
-          ...options,
-          model: cosmetics === undefined ? model : { ...model, cosmetics },
-        }),
+        three.createRenderer3d(container, { ...options, model: dressed, prepared: ahead }),
       isValid: (timeline) => timelines.validateTimeline(timeline).ok,
     };
   }
@@ -312,10 +331,10 @@
       // network the first frame would not arrive in time (010 plan-d decision 14).
       if (opening !== undefined) {
         if (view === '2d') preloadSheets(ids);
-        else preloadBotargaModel(looks);
+        else preloadBotargaModel(untrack(() => looks));
       }
       const [rendererModule, cast, ...manifestModules] = await Promise.all([
-        loadRenderer(),
+        loadRenderer(id),
         opening === undefined
           ? (source ?? spikeTimeline)(side)
           : opening.then((session) => session.timeline),
@@ -496,14 +515,21 @@
       cancelLive();
       renderer?.destroy();
       renderer = null;
+      prepared?.discard();
+      prepared = null;
     };
   });
+
+  // What they wear, by value (025): a new object with the same suits must not reload the stage
+  // in the middle of a fight, so `start` reads `looks` untracked and only this key restarts it.
+  const wearing = $derived(lookKey(looks));
 
   // A change of fighters reloads (paused): names and assets belong to the renderer instance.
   $effect(() => {
     if (!mounted) return;
     void fighters.a;
     void fighters.b;
+    void wearing;
     void start();
   });
 

@@ -214,11 +214,25 @@ async fn a_failed_bind_exits_with_one_without_the_address() {
         .unwrap_or_else(|| panic!("{:?}", finished.stdout));
     let value: serde_json::Value = serde_json::from_str(line).unwrap();
     assert_eq!(value["error_kind"], "addr_not_available");
+    // The timestamp is left out: its digits can spell 8080 (".680804Z").
     for text in finished.stdout.iter().chain(&finished.stderr) {
+        let text = without_ts(text);
         assert!(
             !text.contains("192.0.2.1") && !text.contains("8080"),
             "{text}"
         );
+    }
+}
+
+/// A JSON log line without its `ts`, or the text as it is when it is not one.
+#[cfg(not(any(feature = "dev-auth", feature = "dev-fights")))]
+fn without_ts(text: &str) -> String {
+    match serde_json::from_str::<serde_json::Value>(text) {
+        Ok(serde_json::Value::Object(mut fields)) => {
+            fields.remove("ts");
+            serde_json::Value::Object(fields).to_string()
+        }
+        _ => text.to_owned(),
     }
 }
 

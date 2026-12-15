@@ -4,7 +4,14 @@
 // The GLB is compressed with `EXT_meshopt_compression` (TA-70): the decoder is a WASM module
 // embedded in Three (`'wasm-unsafe-eval'` is already in `script-src`), decoding on the main thread
 // (`useWorkers` is never called) in a few milliseconds.
-import { SRGBColorSpace, TextureLoader, type AnimationClip, type Texture } from 'three';
+import {
+  SRGBColorSpace,
+  TextureLoader,
+  type AnimationClip,
+  type Mesh,
+  type MeshStandardMaterial,
+  type Texture,
+} from 'three';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { GLTFLoader, type GLTF, type GLTFParser } from 'three/addons/loaders/GLTFLoader.js';
 import {
@@ -95,9 +102,15 @@ export async function loadBotarga(model: BotargaModel): Promise<Botarga> {
     const loader = new GLTFLoader().register(imagesThroughImg);
     loader.setMeshoptDecoder(MeshoptDecoder);
     const textures = new TextureLoader();
-    const faceCodes = FACE_CODES.filter((code) => model.faces[code] !== undefined);
+    // With a suit on both sides the base botarga is not worn (025): neither its GLB nor its faces
+    // are fetched, about 1 MB a slow phone needs for the suits. Its body is then the first suit's.
+    const suitA = model.looks?.a?.skin?.glb;
+    const suitB = model.looks?.b?.skin?.glb;
+    const baseUrl = suitA !== undefined && suitB !== undefined ? suitA : model.glb;
+    const faceCodes =
+      baseUrl === model.glb ? FACE_CODES.filter((code) => model.faces[code] !== undefined) : [];
     // Each URL once: both sides may wear the same skin or the same accessory.
-    const glbs = new Map<string, Promise<GLTF>>([[model.glb, loader.loadAsync(model.glb)]]);
+    const glbs = new Map<string, Promise<GLTF>>([[baseUrl, loader.loadAsync(baseUrl)]]);
     const glb = (url: string): Promise<GLTF> => {
       let pending = glbs.get(url);
       if (pending === undefined) {
@@ -130,7 +143,7 @@ export async function loadBotarga(model: BotargaModel): Promise<Botarga> {
       };
     };
     const [gltf, a, b, ...faceTextures] = await Promise.all([
-      glb(model.glb),
+      glb(baseUrl),
       outfit(model.looks?.a ?? {}),
       outfit(model.looks?.b ?? {}),
       ...faceCodes.map((code) => loadFace(textures, model.faces[code] as string)),
@@ -144,4 +157,58 @@ export async function loadBotarga(model: BotargaModel): Promise<Botarga> {
   } catch (cause) {
     throw new RendererError('asset_load_failed', { cause });
   }
+}
+
+/** Frees what a loaded botarga holds: its faces and the geometry, materials and maps of its GLBs. */
+export function disposeBotarga(botarga: Botarga): void {
+  for (const texture of botarga.faces.values()) texture.dispose();
+  for (const gltf of [botarga.gltf, ...botarga.extras]) {
+    gltf.scene.traverse((node) => {
+      const mesh = node as Mesh;
+      if (!mesh.isMesh) return;
+      mesh.geometry.dispose();
+      const material = mesh.material as MeshStandardMaterial;
+      for (const map of [material.map, material.normalMap, material.roughnessMap]) map?.dispose();
+      material.dispose();
+    });
+  }
+}
+
+/**
+ * A botarga loaded ahead of its renderer (025): the host starts it while the fight has not begun,
+ * so the GLBs are fetched and decoded before t = 0. One renderer takes it; if none does, `discard`
+ * frees it. Opaque to the host: it only passes it back in `Renderer3dOptions.prepared`.
+ */
+export interface PreparedBotarga {
+  readonly model: BotargaModel;
+  /** Hands the loaded botarga to one renderer; a second call gets `null`. */
+  take(): Promise<Botarga> | null;
+  /** Frees it unless a renderer took it. */
+  discard(): void;
+}
+
+export function prepareBotarga(model: BotargaModel): PreparedBotarga {
+  return { model, ...takeOnce(loadBotarga(model), disposeBotarga) };
+}
+
+/** One taker for `loading`; without one, `discard` hands what it loaded to `dispose`. */
+export function takeOnce<T>(
+  loading: Promise<T>,
+  dispose: (value: T) => void,
+): { take(): Promise<T> | null; discard(): void } {
+  // A failure is reported by the one that takes it, never as an unhandled rejection.
+  loading.catch(() => undefined);
+  let taken = false;
+  return {
+    take() {
+      if (taken) return null;
+      taken = true;
+      return loading;
+    },
+    discard() {
+      if (taken) return;
+      taken = true;
+      void loading.then(dispose, () => undefined);
+    },
+  };
 }

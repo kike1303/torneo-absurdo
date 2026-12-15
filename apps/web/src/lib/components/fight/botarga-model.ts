@@ -89,8 +89,18 @@ export function wardrobeCatalog(): WardrobeCatalog {
 /** The pieces of the house uniform, in content/models/uniform/. */
 export const HOUSE_UNIFORM: readonly string[] = ['tournament_shirt', 'tournament_pants'];
 
-/** What both fighters of a house fight wear (TA-91). */
+/** What both fighters of a house fight wear when neither has a suit of its own (TA-91). */
 export const HOUSE_LOOKS: LookSpecs = { a: { wear: HOUSE_UNIFORM }, b: { wear: HOUSE_UNIFORM } };
+
+/**
+ * What each side of a house fight wears (025): the suit of its character (`model` of its
+ * character.json), or the house uniform on the base botarga when it has none.
+ */
+export function houseLooks(a: string | null, b: string | null): LookSpecs {
+  const side = (model: string | null): LookSpec =>
+    model === null ? { wear: HOUSE_UNIFORM } : { skin: model };
+  return { a: side(a), b: side(b) };
+}
 
 /** What one side wears, by id: the host's way to ask for a `FighterLook`. */
 export interface LookSpec {
@@ -102,6 +112,22 @@ export interface LookSpec {
   readonly colors?: Readonly<Record<string, string>>;
 }
 export type LookSpecs = Readonly<Partial<Record<Side, LookSpec>>>;
+
+/**
+ * A stable text for what both sides wear, so the stage compares looks by value (025): the same
+ * suits, pieces and colors give the same key whatever the object and the order of its keys.
+ */
+export function lookKey(looks: LookSpecs | undefined): string {
+  const side = (spec: LookSpec | undefined) =>
+    spec === undefined
+      ? null
+      : {
+          skin: spec.skin ?? null,
+          wear: [...(spec.wear ?? [])],
+          colors: Object.entries(spec.colors ?? {}).sort(([a], [b]) => (a < b ? -1 : 1)),
+        };
+  return JSON.stringify([side(looks?.a), side(looks?.b)]);
+}
 
 const TINT_SLOT_NAMES: readonly TintSlot[] = ['primary', 'secondary', 'accent'];
 
@@ -241,16 +267,26 @@ export function preloadBotargaModel(looks?: LookSpecs): void {
     el.crossOrigin = 'anonymous';
     document.head.appendChild(el);
   };
-  void loadBotargaModel()
-    .then((model) => {
-      link(model.glb, 'fetch');
-      for (const url of Object.values(model.faces)) if (url !== undefined) link(url, 'image');
-    })
-    .catch(() => undefined);
-  // What they wear (the house uniform in every house fight), so it does not wait for the renderer.
+  // With a suit on both sides the renderer skips the base botarga and its faces (025).
+  const bothSuits = looks?.a?.skin !== undefined && looks?.b?.skin !== undefined;
+  if (!bothSuits) {
+    void loadBotargaModel()
+      .then((model) => {
+        link(model.glb, 'fetch');
+        for (const url of Object.values(model.faces)) if (url !== undefined) link(url, 'image');
+      })
+      .catch(() => undefined);
+  }
+  // What they wear (a suit or the house uniform), so it does not wait for the renderer.
   const worn = new Set([...(looks?.a?.wear ?? []), ...(looks?.b?.wear ?? [])]);
   for (const id of worn) {
     void accessoryGlb(id)?.()
+      .then((url) => link(url, 'fetch'))
+      .catch(() => undefined);
+  }
+  const skins = new Set([looks?.a?.skin, looks?.b?.skin].filter((v) => v !== undefined));
+  for (const slug of skins) {
+    void fileOf(skinGlbs, `skins/${slug}`, `${slug}.glb`)?.()
       .then((url) => link(url, 'fetch'))
       .catch(() => undefined);
   }

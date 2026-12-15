@@ -4,6 +4,7 @@ import { BOTARGA_RETURN_MS, paceAssets } from '../model/pacing.ts';
 import { createPlayer } from '../player/player.ts';
 import type { RendererHandle } from '../player/types.ts';
 import { createThreeStage } from './stage.ts';
+export { prepareBotarga, type PreparedBotarga } from './load.ts';
 import type { Renderer3dOptions } from './types.ts';
 
 export type {
@@ -43,9 +44,13 @@ export function createRenderer3d(
   container: HTMLElement,
   options: Renderer3dOptions,
 ): RendererHandle {
-  const handle = createPlayer(options, createThreeStage(container, options.model), {
-    returnMs: BOTARGA_RETURN_MS,
-  });
+  const handle = createPlayer(
+    options,
+    createThreeStage(container, options.model, options.prepared),
+    {
+      returnMs: BOTARGA_RETURN_MS,
+    },
+  );
   return {
     ...handle,
     load: (timeline, assets) => handle.load(timeline, paceAssets(assets)),
