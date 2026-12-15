@@ -159,7 +159,7 @@
   }
 
   /** The layer of `view`, loaded with `import()`: Pixi and the sprites, or Three and the botarga. */
-  async function loadRenderer(): Promise<RendererModule> {
+  async function loadRenderer(id: number): Promise<RendererModule> {
     if (view === '2d') {
       const pixi = await import('@torneo/renderer');
       return {
@@ -179,9 +179,14 @@
     const dressed = cosmetics === undefined ? model : { ...model, cosmetics };
     // Fetched and decoded now, while the fight has not begun (025): with two suits, decoding them
     // only once the events arrive makes a slow phone miss t = 0. A superseded run discards it.
-    prepared?.discard();
     const ahead = three.prepareBotarga(dressed);
-    prepared = ahead;
+    // Only the current run keeps it: an older run that finishes loading late frees its own.
+    if (id === run) {
+      prepared?.discard();
+      prepared = ahead;
+    } else {
+      ahead.discard();
+    }
     return {
       create: (container, options) =>
         three.createRenderer3d(container, { ...options, model: dressed, prepared: ahead }),
@@ -329,7 +334,7 @@
         else preloadBotargaModel(untrack(() => looks));
       }
       const [rendererModule, cast, ...manifestModules] = await Promise.all([
-        loadRenderer(),
+        loadRenderer(id),
         opening === undefined
           ? (source ?? spikeTimeline)(side)
           : opening.then((session) => session.timeline),
