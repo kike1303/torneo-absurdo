@@ -34,7 +34,7 @@
 </script>
 
 <header
-  class="sticky top-0 z-40 border-b border-border bg-background [view-transition-name:app-header]"
+  class="border-b border-border bg-background [view-transition-name:app-header]"
   aria-label={m.header_label()}
 >
   <div class="mx-auto flex max-w-6xl items-center gap-3 px-4 py-2">

@@ -278,9 +278,10 @@
     font-family: var(--font-display);
     letter-spacing: -0.02em;
   }
-  /* The sticky header and, below `xl`, the fixed tab bar never cover the focus (WCAG 2.4.11). */
+  /* Below `xl` the fixed tab bar never covers the focus (WCAG 2.4.11). The header scrolls away
+   * with the page: a sticky one covered the targets under it (axe target-size). */
   html {
-    scroll-padding-top: 4.5rem;
+    scroll-padding-top: 1rem;
     scroll-padding-bottom: 5.5rem;
   }
   @media (width >= 80rem) {
