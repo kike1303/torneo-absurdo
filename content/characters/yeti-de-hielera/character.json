@@ -6,7 +6,7 @@
     "hp": 70,
     "attack": 65,
     "defense": 60,
-    "speed": 40,
+    "speed": 45,
     "special": 60
   },
   "personality": {
@@ -19,8 +19,7 @@
       "id": "ice_tray_slam",
       "kind": "heavy",
       "power": 40,
-      "cooldown": 2,
-      "element": "ice"
+      "cooldown": 2
     },
     {
       "id": "brain_freeze_roar",

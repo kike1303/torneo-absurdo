@@ -3,7 +3,7 @@ name: Don Raspado
 epithet: El Abominable de la Hielera
 locale: es
 abilities:
-  ice_tray_slam: Charolazo de Hielo
+  ice_tray_slam: Charolazo
   brain_freeze_roar: Rugido de Cerebro Congelado
 ---
 Don Raspado bajó de la montaña porque allá arriba nadie le compraba raspados. Ahora los vende en la puerta de la arena, con una charola de hielos en la cabeza que nunca se quita "para que no se le derrita la idea". La nariz roja no es de payaso: es que lleva cuarenta años con gripa.

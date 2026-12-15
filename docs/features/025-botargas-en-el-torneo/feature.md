@@ -47,8 +47,12 @@ Ajustes de la fase 2:
   - Chicloso (goo), Piñatón (pinata) y Don Jerga (mop).
 - Cada uno lleva su `model`. Sus rivales forman una red con los cuatro originales, que suman un rival nuevo cada uno.
 - Enmienda a RF14 de 003: el plantel ya no tiene tope de 2 a 4. `real_content.rs` exige solo 2 o más.
-- Balance con los 15 (`just sim --check`, semilla por defecto): victorias de 43,7 % a 56,6 %, y de 45,6 % a 53,7 % con 100 000 peleas. Ningún cruce sale de 30–70 %, y el 99,5 % dura de 45 a 90 s.
-- Ajustes para lograrlo: los originales no cambian. El astronauta y el moco son débiles a lo eléctrico, para que Enchufina no baje de 40 %. Los ataques del gnomo y la piñata no usan el elemento tierra.
+- Balance con los 15: victorias de 46,5 % a 54,1 % con la semilla por defecto (`just sim --check`), y de 46,9 % a 54,0 % con 100 000 peleas. Ningún cruce sale de 30–70 % en ninguna de las dos corridas (el peor, 31,9 % y 32,8 %), y el 99,8 % de las peleas dura de 45 a 90 s.
+- La primera versión dejaba 9 cruces fuera de 30–70 % (5 con 100 000 peleas), casi todos de Enchufina o Don Raspado. El owner aprobó suavizarlos antes del merge:
+  - Enchufina: más vida, ataque y defensa, menos especial; su mordida deja de ser eléctrica (pasa a "Mordida Exprés") y su apagón pega menos pero sale más seguido.
+  - Don Raspado: su charolazo deja de ser de hielo, y gana 5 de velocidad.
+  - Ajustes mínimos a Ramón Pelopincho (rayo 75→70), Don Cañerías (ataque 70→65) y Conde Morado (vida 55→60).
+- Otros ajustes de diseño: el astronauta y el moco son débiles a lo eléctrico, para que Enchufina no baje de 40 %. Los ataques del gnomo y la piñata no usan el elemento tierra.
 
 ## Riesgos
 - Peso: cada traje pesa ~1 MB y cada pelea baja dos. La precarga empieza mientras llegan los eventos, como con la botarga base.

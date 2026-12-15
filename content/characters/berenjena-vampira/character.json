@@ -3,7 +3,7 @@
   "archetype": "eggplant-vampire",
   "ruleset_version": 1,
   "stats": {
-    "hp": 55,
+    "hp": 60,
     "attack": 50,
     "defense": 45,
     "speed": 60,

@@ -117,6 +117,8 @@ Se entrega en dos fases, con un PR y un plan cada una:
   - el skill `write-character`: pasa de YAML con pesos 0–1 a JSON con enteros 0–100, y fija que los nombres localizados de las habilidades viven en el frontmatter de `lore.<locale>.md` como `abilities: { <id>: <nombre> }`, junto a `name` y `epithet`;
   - `content/characters/README.md`.
 
+  > Enmienda (025, 2026-12-15): el tope de 4 era de la fase B. El roster real crece con la feature 025 (15 personajes) y el test de RF13 ya no limita la cantidad.
+
 ### Simulador (`crates/sim`)
 - **RF15.** `crates/sim` es una lib más un bin (`cargo run -p sim --release -- …` y la receta `just sim *args`). Flags:
   - `--fights N` (por defecto 10000);

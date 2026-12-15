@@ -24,7 +24,7 @@
     {
       "id": "lunch_beam",
       "kind": "special",
-      "power": 75,
+      "power": 70,
       "cooldown": 4,
       "element": "fire"
     },
