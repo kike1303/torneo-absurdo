@@ -1,0 +1,41 @@
+{
+  "slug": "moco-chicloso",
+  "archetype": "bubblegum-blob",
+  "ruleset_version": 1,
+  "stats": {
+    "hp": 75,
+    "attack": 50,
+    "defense": 60,
+    "speed": 50,
+    "special": 65
+  },
+  "personality": {
+    "aggression": 45,
+    "caution": 40,
+    "showmanship": 60
+  },
+  "abilities": [
+    {
+      "id": "sticky_hug",
+      "kind": "heavy",
+      "power": 32,
+      "cooldown": 0
+    },
+    {
+      "id": "bubble_pop",
+      "kind": "special",
+      "power": 70,
+      "cooldown": 3,
+      "element": "air"
+    }
+  ],
+  "weaknesses": [
+    "ice",
+    "electric"
+  ],
+  "rivals": [
+    "trapeador-grenudo",
+    "astronauta-pecera"
+  ],
+  "model": "goo"
+}

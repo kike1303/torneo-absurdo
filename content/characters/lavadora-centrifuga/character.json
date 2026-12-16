@@ -1,0 +1,48 @@
+{
+  "slug": "lavadora-centrifuga",
+  "archetype": "washing-machine",
+  "ruleset_version": 1,
+  "stats": {
+    "hp": 70,
+    "attack": 55,
+    "defense": 60,
+    "speed": 40,
+    "special": 55
+  },
+  "personality": {
+    "aggression": 50,
+    "caution": 50,
+    "showmanship": 45
+  },
+  "abilities": [
+    {
+      "id": "spin_cycle",
+      "kind": "heavy",
+      "power": 35,
+      "cooldown": 0,
+      "element": "air"
+    },
+    {
+      "id": "rinse_flood",
+      "kind": "special",
+      "power": 65,
+      "cooldown": 4,
+      "element": "water"
+    },
+    {
+      "id": "short_circuit",
+      "kind": "special",
+      "power": 50,
+      "cooldown": 5,
+      "element": "electric"
+    }
+  ],
+  "weaknesses": [
+    "electric"
+  ],
+  "rivals": [
+    "ninja-calcetin",
+    "trapeador-grenudo"
+  ],
+  "model": "washer"
+}

@@ -14,7 +14,7 @@ approvals:
 linear: TA-3
 depends_on: ["001"]
 created: 2026-10-26
-updated: 2026-11-01
+updated: 2026-12-15
 ---
 
 # Spec: Motor de pelea v0
@@ -116,6 +116,8 @@ Se entrega en dos fases, con un PR y un plan cada una:
 - **RF14.** Fase B: de 2 a 4 personajes homenaje originales con `character.json`, `lore.es.md` y `lore.en.md`, y el checklist de ADR-0004. Los diseña el game-designer en la implementación. También se actualizan:
   - el skill `write-character`: pasa de YAML con pesos 0–1 a JSON con enteros 0–100, y fija que los nombres localizados de las habilidades viven en el frontmatter de `lore.<locale>.md` como `abilities: { <id>: <nombre> }`, junto a `name` y `epithet`;
   - `content/characters/README.md`.
+
+  > Enmienda (025, 2026-12-15): el tope de 4 era de la fase B. El roster real crece con la feature 025 (15 personajes) y el test de RF13 ya no limita la cantidad.
 
 ### Simulador (`crates/sim`)
 - **RF15.** `crates/sim` es una lib más un bin (`cargo run -p sim --release -- …` y la receta `just sim *args`). Flags:

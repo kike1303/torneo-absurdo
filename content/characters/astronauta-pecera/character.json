@@ -1,0 +1,48 @@
+{
+  "slug": "astronauta-pecera",
+  "archetype": "fishbowl-astronaut",
+  "ruleset_version": 1,
+  "stats": {
+    "hp": 60,
+    "attack": 55,
+    "defense": 55,
+    "speed": 55,
+    "special": 55
+  },
+  "personality": {
+    "aggression": 45,
+    "caution": 45,
+    "showmanship": 45
+  },
+  "abilities": [
+    {
+      "id": "fishbowl_headbutt",
+      "kind": "heavy",
+      "power": 40,
+      "cooldown": 2,
+      "element": "water"
+    },
+    {
+      "id": "goldfish_copilot",
+      "kind": "special",
+      "power": 55,
+      "cooldown": 3,
+      "element": "water"
+    },
+    {
+      "id": "countdown_launch",
+      "kind": "special",
+      "power": 70,
+      "cooldown": 6,
+      "element": "fire"
+    }
+  ],
+  "weaknesses": [
+    "electric"
+  ],
+  "rivals": [
+    "fontanero-saltarin",
+    "moco-chicloso"
+  ],
+  "model": "astronaut"
+}

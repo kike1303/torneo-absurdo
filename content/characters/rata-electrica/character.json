@@ -3,30 +3,29 @@
   "archetype": "electric-rodent",
   "ruleset_version": 1,
   "stats": {
-    "hp": 45,
-    "attack": 45,
-    "defense": 35,
+    "hp": 50,
+    "attack": 50,
+    "defense": 40,
     "speed": 95,
-    "special": 80
+    "special": 65
   },
   "personality": {
     "aggression": 45,
-    "caution": 25,
+    "caution": 45,
     "showmanship": 90
   },
   "abilities": [
     {
       "id": "static_nibble",
       "kind": "heavy",
-      "power": 32,
-      "cooldown": 0,
-      "element": "electric"
+      "power": 40,
+      "cooldown": 0
     },
     {
       "id": "outlet_overload",
       "kind": "special",
-      "power": 75,
-      "cooldown": 4,
+      "power": 60,
+      "cooldown": 3,
       "element": "electric"
     }
   ],
@@ -34,7 +33,8 @@
     "ground"
   ],
   "rivals": [
-    "ogro-del-pantano"
+    "ogro-del-pantano",
+    "ninja-calcetin"
   ],
   "model": "rat"
 }

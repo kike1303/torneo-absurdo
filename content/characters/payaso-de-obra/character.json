@@ -1,0 +1,46 @@
+{
+  "slug": "payaso-de-obra",
+  "archetype": "roadwork-clown",
+  "ruleset_version": 1,
+  "stats": {
+    "hp": 55,
+    "attack": 60,
+    "defense": 55,
+    "speed": 65,
+    "special": 60
+  },
+  "personality": {
+    "aggression": 45,
+    "caution": 20,
+    "showmanship": 95
+  },
+  "abilities": [
+    {
+      "id": "joy_buzzer",
+      "kind": "heavy",
+      "power": 30,
+      "cooldown": 0,
+      "element": "electric"
+    },
+    {
+      "id": "cone_headbutt",
+      "kind": "heavy",
+      "power": 45,
+      "cooldown": 1
+    },
+    {
+      "id": "honk_of_doom",
+      "kind": "special",
+      "power": 70,
+      "cooldown": 4,
+      "element": "air"
+    }
+  ],
+  "weaknesses": [
+    "water"
+  ],
+  "rivals": [
+    "pinata-luchadora"
+  ],
+  "model": "clown"
+}

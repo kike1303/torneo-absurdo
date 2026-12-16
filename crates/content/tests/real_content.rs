@@ -7,8 +7,9 @@ use std::path::PathBuf;
 use content::load_roster;
 use engine::Ruleset;
 
-/// RF13: the roster of engine v0 has from 2 to 4 characters.
-const ROSTER_SIZE: std::ops::RangeInclusive<usize> = 2..=4;
+/// At least 2 characters, so that there is a cross to fight. Phase B of 003 capped it at 4
+/// (RF14); feature 025 grows it to every botarga (15), and the cap no longer applies.
+const ROSTER_SIZE: std::ops::RangeFrom<usize> = 2..;
 
 fn root() -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../content/characters")

@@ -1,0 +1,46 @@
+{
+  "slug": "gnomo-de-jardin",
+  "archetype": "garden-gnome",
+  "ruleset_version": 1,
+  "stats": {
+    "hp": 70,
+    "attack": 60,
+    "defense": 70,
+    "speed": 40,
+    "special": 45
+  },
+  "personality": {
+    "aggression": 45,
+    "caution": 60,
+    "showmanship": 35
+  },
+  "abilities": [
+    {
+      "id": "flowerpot_toss",
+      "kind": "heavy",
+      "power": 40,
+      "cooldown": 2
+    },
+    {
+      "id": "ceramic_headbutt",
+      "kind": "heavy",
+      "power": 50,
+      "cooldown": 3
+    },
+    {
+      "id": "garden_hose",
+      "kind": "special",
+      "power": 55,
+      "cooldown": 3,
+      "element": "water"
+    }
+  ],
+  "weaknesses": [
+    "ice"
+  ],
+  "rivals": [
+    "berenjena-vampira",
+    "payaso-de-obra"
+  ],
+  "model": "gnome"
+}
