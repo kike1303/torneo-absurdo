@@ -2,13 +2,13 @@
 id: "025"
 title: Todas las botargas en el torneo
 type: feature
-status: approved
+status: done
 risk: low
 author: claude
 linear: TA-96
 depends_on: ["013", "022", "024"]
 created: 2026-12-14
-updated: 2026-12-14
+updated: 2026-12-15
 ---
 
 # Todas las botargas en el torneo
@@ -47,7 +47,7 @@ Ajustes de la fase 2:
   - Chicloso (goo), Piñatón (pinata) y Don Jerga (mop).
 - Cada uno lleva su `model`. Sus rivales forman una red con los cuatro originales, que suman un rival nuevo cada uno.
 - Enmienda a RF14 de 003: el plantel ya no tiene tope de 2 a 4. `real_content.rs` exige solo 2 o más.
-- Balance con los 15: victorias de 46,5 % a 54,1 % con la semilla por defecto (`just sim --check`), y de 46,9 % a 54,0 % con 100 000 peleas. Ningún cruce sale de 30–70 % en ninguna de las dos corridas (el peor, 31,9 % y 32,8 %), y el 99,8 % de las peleas dura de 45 a 90 s.
+- Balance con los 15: victorias de 46,5 % a 54,1 % con la semilla por defecto (`just sim --check`), y de 46,9 % a 54,0 % con 100 000 peleas. Ningún cruce sale de 30–70 % en ninguna de las dos corridas (el peor, 31,9 % y 32,8 %), y el 99,8 % de las peleas dura de 45 a 90 s (99,7 % con 100 000).
 - La primera versión dejaba 9 cruces fuera de 30–70 % (5 con 100 000 peleas), casi todos de Enchufina o Don Raspado. El owner aprobó suavizarlos antes del merge:
   - Enchufina: más vida, ataque y defensa, menos especial; su mordida deja de ser eléctrica (pasa a "Mordida Exprés") y su apagón pega menos pero sale más seguido.
   - Don Raspado: su charolazo deja de ser de hielo, y gana 5 de velocidad.
