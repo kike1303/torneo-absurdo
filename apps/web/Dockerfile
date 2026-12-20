@@ -8,7 +8,7 @@
 # and the final base must be nodejs<major>- (scripts/check-compose.mjs).
 
 # node:22.23.4-bookworm-slim, multi-arch index digest (linux/amd64 and linux/arm64).
-FROM --platform=$BUILDPLATFORM node:22.23.5-bookworm-slim@sha256:e9f565d32859f0cbfb52125eafe8be39390f24dac302dc3cdf566e8ba3ab21ee AS build
+FROM --platform=$BUILDPLATFORM node:22.23.5-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb AS build
 # corepack fetches the pnpm of `packageManager` and verifies it against its hash.
 ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0
 RUN corepack enable
@@ -36,7 +36,7 @@ COPY content/catalog/abilities.json content/catalog/accessories.json content/cat
 RUN pnpm --filter web build
 
 # distroless/nodejs22-debian13:nonroot, index digest (Node v22.23.4, uid 65532, no shell).
-FROM gcr.io/distroless/nodejs22-debian13:nonroot@sha256:39c66687298417dbf3ff2fb8b6012c20554494e16414ef7afd07b9abbb45b501
+FROM gcr.io/distroless/nodejs22-debian13:nonroot@sha256:985b7a195968208e02e7af9713e0941b395b71a0cc861f218991076a73a28533
 WORKDIR /app
 COPY --from=build /app/apps/web/build build/
 # "type": "module" for build/index.js.
