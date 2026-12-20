@@ -26,7 +26,7 @@ engine-wasm = { path = "crates/engine-wasm" }
 rand_chacha = { version = "=0.10.0", default-features = false }
 wasm-bindgen = "=0.2.129"
 axum = { version = "=0.8.9", default-features = false, features = ["form", "http1", "json", "matched-path", "query", "tokio", "ws"] }
-tokio = { version = "=1.54.1", features = ["rt-multi-thread", "macros", "net", "signal", "time", "sync", "io-util"] }
+tokio = { version = "=1.54.2", features = ["rt-multi-thread", "macros", "net", "signal", "time", "sync", "io-util"] }
 tokio-util = { version = "=0.7.20", features = ["rt"] }
 tower = { version = "=0.5.3", features = ["util"] }
 tower-http = { version = "=0.7.1", features = ["sensitive-headers", "set-header"] }
@@ -38,8 +38,8 @@ url = "=2.5.9"
 serde = { version = "=1.0.230", features = ["derive"] }
 serde_json = "=1.0.157"
 ts-rs = "=12.0.1"
-tracing = "=0.1.44"
-tracing-subscriber = { version = "=0.3.23", default-features = false, features = ["std", "fmt", "env-filter", "registry"] }
+tracing = "=0.1.45"
+tracing-subscriber = { version = "=0.3.24", default-features = false, features = ["std", "fmt", "env-filter", "registry"] }
 uuid = { version = "=1.29.3", features = ["v4"] }
 mimalloc = "=0.1.52"
 thiserror = "=2.0.21"
@@ -71,7 +71,7 @@ oauth2 = { version = "=5.0.0", default-features = false }
 # TLS of the OAuth client (008 plan-c decision 1): tokio-rustls without its default
 # `aws_lc_rs` and `logging`; rustls and webpki-roots were already in the lock via sqlx.
 tokio-rustls = { version = "=0.26.6", default-features = false, features = ["ring", "tls12"] }
-rustls = { version = "=0.23.48", default-features = false, features = ["ring", "std", "tls12"] }
+rustls = { version = "=0.23.49", default-features = false, features = ["ring", "std", "tls12"] }
 webpki-roots = "=1.0.12"
 # Certificates generated on the fly for the TLS unit tests (dev-dependency only).
 rcgen = { version = "=0.14.12", default-features = false, features = ["crypto", "ring", "pem"] }
